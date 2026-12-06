@@ -231,6 +231,8 @@ return {
             k_sleeves = "Fundas",
             gald_sleeves = "Seleccionar Funda",
             gald_random_sleeve = "Funda Aleatoria",
+            run_select_casl_sleeve_choice = "Seleccionar Funda",
+            run_select_casl_sleeve_choice_random = "Funda Aleatoria",
             sleeve_unique_effect_desc = "Algunas fundas tienen efectos únicos cuando se combinan con barajas específicas",
             adjust_deck_alignment = "apilar baraja",
             adjust_deck_alignment_desc = {
