@@ -234,7 +234,7 @@ function Game:main_menu(change_context)
                     n = G.UIT.T,
                     config = {
                         scale = 0.3,
-                        text = "Collage v1.4.2a",
+                        text = "Collage v1.4.3-experimental",
                         colour = G.C.UI.TEXT_LIGHT
                     }
                 }
