@@ -201,12 +201,6 @@ function create_UIBox_blind_choice(type, run_info)
     local box = ortalab_blind_choice_uibox(type, run_info)
     local blind = G.P_BLINDS[G.GAME.round_resets.blind_choices[type]]
     if blind.mod then
-        local badges = {}
-        
-        SMODS.create_mod_badges(blind, badges)
-        for i=1, #badges do
-            table.insert(box.nodes[1].nodes[2].nodes, badges[i])
-        end
         if Ortalab.config.reduced_mod_badge then
             local badge = {n=G.UIT.R, config = {align = 'tm'}, nodes = {
                 {n=G.UIT.T, config={
@@ -231,26 +225,4 @@ function create_UIBox_blind_choice(type, run_info)
         end
     end
     return box
-end
-
-G.FUNCS.HUD_blind_badge = function(e)
-    if G.GAME.blind.in_blind then
-        if G.GAME.blind.config.blind.mod then
-            e.states.visible = true
-            local mod = G.GAME.blind.config.blind.mod
-            if Ortalab.config.reduced_mod_badge and e.children[2] then
-                e.children[2].config.text = string.sub(mod.display_name, 1, 20)
-                e.children[2].config.colour = mod.badge_colour
-            elseif e.children[1].children[1] then
-                -- print({string.sub(mod.display_name, 1, 20)})
-                e.children[1].children[1].config.colour = mod.badge_colour
-                G.GAME.blind_badge.name = string.sub(mod.display_name, 1, 20)
-                -- e.children[1].children[1].children[2].config.object.string = {string.sub(mod.display_name, 1, 20)}
-                -- e.children[1].children[1].children[2].config.object:update()
-                e.children[1].children[1].children[2].config.object.colours = {mod.badge_text_colour or G.C.WHITE}
-            end
-        else
-            e.states.visible = false
-        end
-    end
 end
