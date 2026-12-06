@@ -66,7 +66,18 @@ payload = '''
     if self.ability.set ~= "Enhanced" and obj.calculate and type(obj.calculate) == 'function' then
         local o, t = obj:calculate(self, context)
         if o or t then return o, t end
-    end'''
+    end
+    if self.ability.set ~= "Enhanced" and context.scaling_card and obj.calc_scaling and type(obj.calc_scaling) == 'function' then
+        sendWarnMessage("Usage of a `calc_scaling` function is deprecated. Please use `context.scaling_card` in a `calculate` function instead.", "Calculation")
+        local o,t = obj:calc_scaling(self, context.card, context.value, context.scalar, context)
+        if o or t then return o, t end
+    end
+    if self.ability.set ~= "Enhanced" and context.resetting_card and obj.calc_resetting and type(obj.calc_resetting) == 'function' then
+        sendWarnMessage("Usage of a `calc_resetting` function is deprecated. Please use `context.resetting_card` in a `calculate` function instead.", "Calculation")
+        local o,t = obj:calc_resetting(self, context.card, context.initial_value, context.reset_value, context)
+        if o or t then return o, t end
+    end
+'''
 match_indent = true
 
 # Card:update()
@@ -512,7 +523,7 @@ if G.booster_pack and not G.booster_pack.alignment.offset.py and (card.ability.c
 '''
 payload = '''
 local nc
-local select_to = card.area == G.pack_cards and G.pack_cards and booster_obj and SMODS.card_select_area(card, booster_obj) and card:selectable_from_pack(booster_obj)
+local select_to = not e.config.SMODS_use_card and card.area == G.pack_cards and G.pack_cards and booster_obj and card:selectable_from_pack(booster_obj)
 if card.ability.consumeable and not select_to then
     local obj = card.config.center
     if obj.keep_on_use and type(obj.keep_on_use) == 'function' then
@@ -561,7 +572,7 @@ pattern = "function Card:check_use()"
 match_indent = true
 position = 'after'
 payload = '''
-    if self.area == G.pack_cards and G.pack_cards and booster_obj and SMODS.card_select_area(self, booster_obj) and self:selectable_from_pack(booster_obj) then return end'''
+    if self.area == G.pack_cards and G.pack_cards and booster_obj and self:selectable_from_pack(booster_obj) then return end'''
 
 # Card:load()
 [[patches]]
@@ -707,4 +718,30 @@ payload = '''
 end
 
 function Card:set_sell_value()
+'''
+
+# create_card now supports card scale
+[[patches]]
+[patches.pattern]
+target = 'functions/common_events.lua'
+match_indent = false
+position = 'at'
+pattern = '''    
+local card = Card(area.T.x + area.T.w/2, area.T.y, G.CARD_W, G.CARD_H, front, center,
+'''
+payload = '''
+SMODS.create_card_scale = SMODS.create_card_scale or {w = 1, h = 1}
+local card = Card(area.T.x + area.T.w/2, area.T.y, G.CARD_W*SMODS.create_card_scale.w, G.CARD_H*SMODS.create_card_scale.h, front, center,
+'''
+
+# Automatically get the colour of a custom consumable type for materializing
+# Card.start_materialize
+[[patches]]
+[patches.pattern]
+target = "card.lua"
+pattern = "(self.ability.set == 'Voucher' and {G.C.SECONDARY_SET.Voucher, G.C.CLEAR}) or "
+position = 'after'
+match_indent = true
+payload = '''
+(G.C.SECONDARY_SET[self.ability.set] and {G.C.SECONDARY_SET[self.ability.set]}) or
 '''

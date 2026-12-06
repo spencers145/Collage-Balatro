@@ -49,13 +49,7 @@ target = "functions/common_events.lua"
 pattern = "localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {specific_vars.bonus_chips}}"
 position = "at"
 match_indent = true
-payload = '''
---[[if card then
-    localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(specific_vars.bonus_chips * (((card:is_suit('bunc_Fleurons') or card:is_suit('bunc_Halberds')) and (card.base.suit == 'bunc_Fleurons' or card.base.suit == 'bunc_Halberds')) and 2 or 1))}}
-else
-    localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(specific_vars.bonus_chips)}}
-end]]
-localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(specific_vars.bonus_chips)}}'''
+payload = "localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(specific_vars.bonus_chips)}}"
 
 # generate_card_ui(): signed(extra_chips)
 [[patches]]
@@ -64,14 +58,7 @@ target = "functions/common_events.lua"
 pattern = "localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {((specific_vars and specific_vars.bonus_chips) or cfg.bonus)}}"
 position = "at"
 match_indent = true
-payload = '''--[[if card then
-    localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed(((specific_vars and specific_vars.bonus_chips) or cfg.bonus) * (((card:is_suit('bunc_Fleurons') or card:is_suit('bunc_Halberds')) and (card.base.suit == 'bunc_Fleurons' or card.base.suit == 'bunc_Halberds')) and 2 or 1))}}
-else
-    localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed((specific_vars and specific_vars.bonus_chips) or cfg.bonus)}}
-end]]
-
-localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed((specific_vars and specific_vars.bonus_chips) or cfg.bonus)}}'''
-
+payload = "localize{type = 'other', key = 'card_extra_chips', nodes = desc_nodes, vars = {SMODS.signed((specific_vars and specific_vars.bonus_chips) or cfg.bonus)}}"
 
 # generate_card_ui(): show permanent bonuses on enhanced playing cards
 [[patches]]
