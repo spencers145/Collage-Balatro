@@ -20,7 +20,7 @@ local joker_list = {
     "monolith",
     --"d20",
     "building_bricks",
-    "monochromatic",
+    --"monochromatic",
     "all_eyes_on_you",
     --"creamer",
     "cosplayer",

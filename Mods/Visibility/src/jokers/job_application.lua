@@ -1,6 +1,6 @@
 SMODS.Joker {
 	key = "job",
-	config = { extra = { judgement_odds = 2, wraith_odds = 4} },
+	config = { extra = { wraith_odds = 3} },
 	rarity = 1,
 	discovered = false,
 	unlocked = true,
@@ -9,20 +9,17 @@ SMODS.Joker {
 	pools = { ["Visibility"] = true },
 	atlas = 'TextureAtlasJokers',
 	pos = { x = 4, y = 2 },
-	cost = 4,
+	cost = 5,
 	loc_vars = function(self, info_queue, card)
-		local n,d = SMODS.get_probability_vars(card, 1, card.ability.extra.judgement_odds)
-		return { vars = { n, card.ability.extra.judgement_odds, card.ability.extra.wraith_odds } }
+		local n, d = SMODS.get_probability_vars(card, 1, card.ability.extra.wraith_odds)
+		return { vars = { n, d } }
 	end,
 	calculate = function(self, card, context)
 		if context.before and context.main_eval then
 			local card_to_generate = nil
 
 			if context.scoring_name == 'Full House' then
-				if SMODS.pseudorandom_probability(card, pseudorandom('job_application'), 1, card.ability.extra.judgement_odds, 'job_application') then
-					G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
-					card_to_generate = 'c_judgement'
-				end
+				card_to_generate = 'c_judgement'
 			elseif context.scoring_name == 'Flush House' then
 				if SMODS.pseudorandom_probability(card, pseudorandom('job_applicationw'), 1, card.ability.extra.wraith_odds, 'job_applicationw') then
 					G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1

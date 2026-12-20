@@ -275,9 +275,9 @@ return {
             j_vis_job = {
                 name = "Job Application",
                 text = {
-                    {"{C:green}#1# in #2#{} chance to create a {C:tarot}Judgement{}",
-                    "when a {C:attention}Full House{} is played"},
-                    {"{C:green}#1# in #3#{} chance to create a {C:spectral}Wraith{}",
+                    {"Create a {C:tarot}Judgement{} when",
+                    "a {C:attention}Full House{} is played"},
+                    {"{C:green}#1# in #2#{} chance to create a {C:spectral}Wraith{}",
                     "when a {C:attention}Flush House{} is played"}
                 }
             },
