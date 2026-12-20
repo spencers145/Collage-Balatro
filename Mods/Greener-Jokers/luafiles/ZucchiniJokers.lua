@@ -4124,7 +4124,7 @@ SMODS.Joker {
 	-- Cost of card in shop.
 	cost = 4,
 	-- put all variables in here
-	config = { extra = { mult = 12, multactive = 12, multinactive = 0, isactive = true, pos_override = { x = 1, y = 6 } } },
+	config = { extra = { mult = 15, multactive = 15, multinactive = 0, isactive = true, pos_override = { x = 1, y = 6 } } },
 
 	loc_vars = function(self, info_queue, card)
 		return { vars = { card.ability.extra.mult, card.ability.extra.multactive, card.ability.extra.multinactive, } }

@@ -2,7 +2,7 @@ SMODS.Joker{ --Humanity
     key = "humanity",
     config = {
         extra = {
-            hands = 1,
+            hands = 3,
             nothanded = 0,
             sell_value = 0,
             round = 0
@@ -11,7 +11,7 @@ SMODS.Joker{ --Humanity
     loc_txt = {
         ['name'] = 'Humanity',
         ['text'] = {
-            [1] = '{C:blue}+1{} hand this round',
+            [1] = '{C:blue}+#1#{} hands this round',
             [2] = 'when {C:attention}0{} hands and',
             [3] = 'discards remaining'
         },
@@ -27,6 +27,13 @@ SMODS.Joker{ --Humanity
         w = 71 * 1, 
         h = 95 * 1
     },
+    loc_vars = function(self, info_queue, card)
+        return {
+            vars = {
+                card.ability.extra.hands
+            }
+        }
+    end,
     cost = 5,
     rarity = 1,
     blueprint_compat = false,
