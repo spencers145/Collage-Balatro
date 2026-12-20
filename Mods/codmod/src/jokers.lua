@@ -400,7 +400,7 @@ SMODS.Joker {
     atlas = 'atlas_cod_jokers',
     pos = { x = 4, y = 2 },
     pixel_size = { h = 56 },
-    config = { extra = { chips = 100, max_sum = 25 } },
+    config = { extra = { chips = 125, max_sum = 25 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.chips, card.ability.extra.max_sum } }
     end,
@@ -429,7 +429,7 @@ SMODS.Joker {
     cost = 4,
     atlas = 'atlas_cod_jokers',
     pos = { x = 3, y = 2 },
-    config = { extra = { mult = 12, min_sum = 40 } },
+    config = { extra = { mult = 15, min_sum = 40 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.mult, card.ability.extra.min_sum } }
     end,
@@ -733,9 +733,9 @@ SMODS.Joker {
     atlas = 'atlas_cod_jokers',
     pos = { x = 0, y = 3 },
     soul_pos = { x = 1, y = 3 },
-    config = { extra = { spam_cards = 1, spam_tags = 1 } },
+    config = { extra = { spam_cards = 1, spam_tags = 1, mult = 5 } },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.spam_cards } }
+        return { vars = { card.ability.extra.spam_cards, card.ability.extra.mult } }
     end,
     calculate = function(self, card, context)
         if context.first_hand_drawn then
@@ -762,6 +762,8 @@ SMODS.Joker {
                         return true
                     end
                 }))
+
+                _card.ability.perma_mult = card.ability.extra.mult
             end
 
             for i = 1, card.ability.extra.spam_tags do
@@ -790,13 +792,13 @@ SMODS.Joker {
 SMODS.Joker {
     key = "cantrip",
     blueprint_compat = true,
-    rarity = 1,
+    rarity = 2,
     cost = 6,
     atlas = 'atlas_cod_jokers',
     pos = { x = 2, y = 3 },
-    config = { extra = { hands = 2, poker_hand = "High Card"} },
+    config = { extra = { hands = 3, poker_hand = "High Card"} },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.hands } }
+        return { vars = { card.ability.extra.hands, } }
     end,
     calculate = function(self, card, context)
         if context.before and context.scoring_name == card.ability.extra.poker_hand and G.GAME.hands[context.scoring_name].played_this_round == 1 then
@@ -816,10 +818,10 @@ SMODS.Joker {
     key = "password",
     blueprint_compat = true,
     rarity = 2,
-    cost = 6,
+    cost = 7,
     atlas = 'atlas_cod_jokers',
     pos = { x = 3, y = 3 },
-    config = { extra = { xmult = 2 } },
+    config = { extra = { xmult = 2.5 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.xmult } }
     end,
@@ -855,11 +857,11 @@ SMODS.Joker {
 SMODS.Joker {
     key = "random",
     blueprint_compat = true,
-    rarity = 1,
-    cost = 4,
+    rarity = 2,
+    cost = 6,
     atlas = 'atlas_cod_jokers',
     pos = { x = 8, y = 3 },
-    config = { extra = { current = {}, possibilities = { xmult = 1.5, mult = 10, chips = 50, h_size = 1, discards = 1, hands = 1, sell_value = 7, probability = 1 } } },
+    config = { extra = { current = {}, possibilities = { xmult = 2.5, mult = 30, chips = 150, h_size = 2, discards = 2, hands = 2, sell_value = 14, probability = 3 } } },
     loc_vars = function(self, info_queue, card)
         if card.ability.extra.current.xmult then return { key = "j_cod_random_xmult", vars = { card.ability.extra.current.xmult, localize("cod_random_joker_change"), localize("cod_random_joker_name") } } end
         if card.ability.extra.current.mult then return { key = "j_cod_random_mult", vars = { card.ability.extra.current.mult, localize("cod_random_joker_change"), localize("cod_random_joker_name") } } end
@@ -1099,12 +1101,12 @@ SMODS.Joker {
     key = "ricochet",
     blueprint_compat = true,
     rarity = 2,
-    cost = 6,
+    cost = 8,
     atlas = 'atlas_cod_jokers',
     pos = { x = 0, y = 4 },
-    config = { extra = { odds = 2 } },
+    config = { extra = { odds = 3 } },
     loc_vars = function(self, info_queue, card)
-        local numerator, denominator1 = SMODS.get_probability_vars(card, 1, card.ability.extra.odds, 'cod_ricochet')
+        local numerator, denominator1 = SMODS.get_probability_vars(card, 2, card.ability.extra.odds, 'cod_ricochet')
         local denominator2 = denominator1 + 1
         local denominator3 = denominator2 + 1
         return { vars = {numerator, denominator1, denominator2, denominator3} }
@@ -1114,7 +1116,7 @@ SMODS.Joker {
             local bounces = 0
             local odds = card.ability.extra.odds
             for i=1,256 do
-                if SMODS.pseudorandom_probability(card, 'cod_ricochet', 1, odds) then
+                if SMODS.pseudorandom_probability(card, 'cod_ricochet', 2, odds) then
                     bounces = bounces + 1
                     odds = odds + 1
                 else
@@ -1136,11 +1138,11 @@ SMODS.Joker {
     key = "tapas",
     blueprint_compat = true,
     eternal_compat = false,
-    rarity = 1,
-    cost = 5,
+    rarity = 2,
+    cost = 6,
     atlas = 'atlas_cod_jokers',
     pos = { x = 2, y = 4 },
-    config = { extra = { dishes = 3, current = {}, possibilities = { xmult = 1.5, mult = 10, chips = 50, h_size = 1, discards = 1, hands = 1, probability = 1 } } },
+    config = { extra = { dishes = 3, current = {}, possibilities = { xmult = 1.75, mult = 15, chips = 75, h_size = 1, discards = 1, hands = 1, probability = 1 } } },
     loc_vars = function(self, info_queue, card)
         local effects = {}
         local colors = {}
@@ -1403,15 +1405,16 @@ SMODS.Joker {
     cost = 4,
     atlas = 'atlas_cod_jokers',
     pos = { x = 6, y = 4 },
-    config = { extra = {  dollars = 5 } },
+    config = { extra = {  dollars = 5, xmult = 2 } },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.extra.dollars } }
+        return { vars = { card.ability.extra.dollars, card.ability.extra.xmult } }
     end,
     calculate = function(self, card, context)
         if context.before and G.GAME.hands[context.scoring_name].played == 1 then
             G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.dollars
             return {
                 dollars = card.ability.extra.dollars,
+                xmult = card.ability.extra.xmult,
                 func = function()
                     G.E_MANAGER:add_event(Event({
                         func = function()
@@ -1761,11 +1764,11 @@ SMODS.Joker {
     key = "taxes",
     unlocked = true,
     blueprint_compat = true,
-    rarity = 1,
-    cost = 5,
+    rarity = 3,
+    cost = 9,
     atlas = 'atlas_cod_jokers',
     pos = { x = 9, y = 5 },
-    config = { extra = { mult = 1, cap = 30 } },
+    config = { extra = { x_mult = 0.1, cap = 30 } },
     loc_vars = function(self, info_queue, card)
         local played = 0
         for _, hand in pairs(G.GAME.hands) do
@@ -1774,13 +1777,13 @@ SMODS.Joker {
             end
         end
 
-        return { vars = { card.ability.extra.mult, card.ability.extra.cap, math.max(0, card.ability.extra.cap - (G.GAME.dollars*card.ability.extra.mult)) } }
+        return { vars = { card.ability.extra.x_mult, card.ability.extra.cap, 1 + math.max(0, card.ability.extra.cap - (G.GAME.dollars*card.ability.extra.x_mult)) } }
     end,
     calculate = function(self, card, context)
         if context.joker_main then
             if context.joker_main then
                 return {
-                    mult = math.max(0, card.ability.extra.cap - (G.GAME.dollars*card.ability.extra.mult))
+                    mult = 1 + math.max(0, card.ability.extra.cap - (G.GAME.dollars*card.ability.extra.x_mult))
                 }
             end
         end
@@ -2062,7 +2065,7 @@ SMODS.Joker {
     cost = 4,
     atlas = 'atlas_cod_jokers',
     pos = { x = 7, y = 7 },
-    config = { extra = { rank = 2, dollars = 1 } },
+    config = { extra = { rank = 2, dollars = 1, mult = 3 } },
     loc_vars = function(self, info_queue, card)
         local rank
         for k, v in pairs(SMODS.Ranks) do
@@ -2070,7 +2073,7 @@ SMODS.Joker {
                 rank = v
             end
         end
-        return { vars = { card.ability.extra.dollars, localize(rank.key, 'ranks') } }
+        return { vars = { card.ability.extra.dollars, localize(rank.key, 'ranks'), card.ability.extra.mult } }
     end,
     calculate = function(self, card, context)
         if context.individual and context.cardarea == G.play and context.other_card:get_id() == card.ability.extra.rank then
@@ -2081,6 +2084,7 @@ SMODS.Joker {
             G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.dollars
             return {
                 dollars = card.ability.extra.dollars,
+                mult = card.ability.extra.mult,
                 func = function()
                     G.E_MANAGER:add_event(Event({
                         func = function()
@@ -2353,7 +2357,7 @@ SMODS.Joker {
     unlocked = true,
     blueprint_compat = false,
     rarity = 2,
-    cost = 5,
+    cost = 3,
     atlas = 'atlas_cod_jokers',
     pos = { x = 2, y = 9 },
 }
@@ -2439,10 +2443,10 @@ SMODS.Joker {
     blueprint_compat = true,
     eternal_compat = false,
     rarity = 2,
-    cost = 6,
+    cost = 9,
     atlas = 'atlas_cod_jokers',
     pos = { x = 7, y = 9 },
-    config = { extra = { xmult = 3, loses = 0.5 } },
+    config = { extra = { xmult = 3, loses = 0.25 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.xmult, card.ability.extra.loses } }
     end,
@@ -2643,10 +2647,10 @@ SMODS.Joker {
     unlocked = true,
     blueprint_compat = true,
     rarity = 1,
-    cost = 5,
+    cost = 6,
     atlas = 'atlas_cod_jokers',
     pos = { x = 7, y = 10 },
-    config = { extra = { mult = 1 }},
+    config = { extra = { mult = 1, chips = 2 }},
     loc_vars = function(self, info_queue, card)
         local spade_tally = 0
         if G.deck then
@@ -2654,7 +2658,12 @@ SMODS.Joker {
                 if playing_card:is_suit("Spades") then spade_tally = spade_tally + card.ability.extra.mult end
             end
         end
-        return { vars = { card.ability.extra.mult, spade_tally }}
+        return { vars = {
+            card.ability.extra.mult,
+            card.ability.extra.chips,
+            spade_tally * card.ability.extra.mult,
+            spade_tally * card.ability.extra.chips
+        } }
     end,
     calculate = function(self, card, context)
         if context.joker_main then
@@ -2663,7 +2672,8 @@ SMODS.Joker {
                 if playing_card:is_suit("Spades") then spade_tally = spade_tally + card.ability.extra.mult end
             end
             return {
-                mult = spade_tally
+                mult = spade_tally * card.ability.extra.mult,
+                chips = spade_tally * card.ability.extra.chips
             }
         end
     end,
@@ -2674,11 +2684,11 @@ SMODS.Joker {
     key = "compost",
     unlocked = true,
     blueprint_compat = true,
-    rarity = 1,
-    cost = 5,
+    rarity = 2,
+    cost = 8,
     atlas = 'atlas_cod_jokers',
     pos = { x = 0, y = 11 },
-    config = { extra = { mult_gain = 2, mult = 0 } },
+    config = { extra = { mult_gain = 5, mult = 0 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.mult_gain, card.ability.extra.mult } }
     end,
@@ -2715,7 +2725,7 @@ SMODS.Joker {
     blueprint_compat = true,
     perishable_compat = false,
     rarity = 1,
-    cost = 5,
+    cost = 4,
     atlas = 'atlas_cod_jokers',
     pos = { x = 2, y = 11 },
     config = { extra = { mult_gain = 3, mult = 0 } },
@@ -2832,10 +2842,10 @@ SMODS.Joker {
     unlocked = true,
     blueprint_compat = true,
     rarity = 3,
-    cost = 9,
+    cost = 10,
     atlas = 'atlas_cod_jokers',
     pos = { x = 0, y = 12 },
-    config = { extra = { xmult = 0.05 } },
+    config = { extra = { xmult = 0.04 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.xmult } }
     end,

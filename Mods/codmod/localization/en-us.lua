@@ -560,10 +560,11 @@ return {
             j_cod_spam = {
                 name = "Spam",
                 text = {
-                    "When round begins,",
-                    "add {C:attention}#1#{} random {C:attention}playing",
-                    "{C:attention}card{} to your hand",
-                    "and gain {C:attention}1{} random {C:attention}Tag"
+                    {"When round begins, add",
+                    "{C:attention}#1#{} random {C:attention}playing card{}",
+                    "to your hand and",
+                    "give it {C:mult}+#2#{} Mult"},
+                    {"Then, gain {C:attention}1{} random {C:attention}Tag"}
                 },
             },
             j_cod_cantrip = {
@@ -647,7 +648,7 @@ return {
             j_cod_ricochet = {
                 name = "Ricochet",
                 text = {
-                    "{C:green}#1# in #2#{} chance to retrigger played {C:diamonds}Diamonds{},",
+                    "{C:green}#1# in #2#{} chance to retrigger scoring {C:diamonds}Diamonds{},",
                     "{C:green}#1# in #3#{} chance to retrigger again,",
                     "{C:green}#1# in #4#{} chance to retrigger again, etc",
                 },
@@ -731,8 +732,9 @@ return {
             j_cod_patent = {
                 name = "Patent",
                 text = {
-                    "Earn {C:money}$#1#{} when playing a",
-                    "{C:attention}poker hand{} for the first time",
+                    "Earn {C:money}$#1#{} and gives {X:mult,C:white}X#2#{} Mult",
+                    "when playing a {C:attention}poker hand{}",
+                    "for the first time",
                 },
             },
             j_cod_rule_of_three = {
@@ -819,9 +821,9 @@ return {
             j_cod_taxes = {
                 name = "Taxes",
                 text = {
-                    "{C:mult}+#1#{} Mult for every {C:money}$1{}",
+                    "{C:white,X:mult}+X#1#{} Mult for every {C:money}$1{}",
                     "you are below {C:money}$#2#{}",
-                    "{C:inactive}(Currently {C:mult}+#3#{C:inactive} Mult)",
+                    "{C:inactive}(Currently {C:white,X:mult}X#3#{C:inactive} Mult)",
                 },
             },
             j_cod_knockoff = {
@@ -940,7 +942,8 @@ return {
             j_cod_connect_the_dots = {
                 name = "Connect the Dots",
                 text = {
-                    {"Each played {C:attention}#2#{} earns",
+                    {"Each played {C:attention}#2#{} gives",
+                    "{C:mult}+#3#{} Mult and earns",
                     "{C:money}$#1#{} when scored"},
                     {"Rank decreases when scored"}
                 },
@@ -1120,9 +1123,9 @@ return {
             j_cod_armory={
                 name="Armory",
                 text={
-                    "{C:mult}+#1#{} Mult for each remaining",
-                    "{C:spades}Spade{} card in {C:attention}deck",
-                    "{C:inactive}(Currently {C:mult}+#2#{C:inactive} Mult)",
+                    "{C:mult}+#1#{} Mult and {C:chips}+#2#{} Chips for",
+                    "each remaining {C:spades}Spade{} card in {C:attention}deck",
+                    "{C:inactive}(Currently {C:mult}+#3#{C:inactive} Mult and {C:chips}+#4#{C:inactive} Chips)",
                 }
             },
             j_cod_compost={
@@ -1351,6 +1354,7 @@ return {
         },
         collabs={},
         dictionary={
+            k_inactive_ex = "Inactive!",
             overgrowth_grow="Grow!",
             mitosis_split="Split!",
             invasion_attack="Attack!",
@@ -1379,7 +1383,7 @@ return {
             spam_4="$100000!!",
             spam_5="Top Cards!",
             password_weak="Weak",
-            cod_random_joker_change="ability changes at end of round",
+            cod_random_joker_change="Ability changes at end of round",
             cod_random_joker_name="Unpredictable Joker",
             cod_random_big_joker_name="Possibility Space",
             tapas_bite="Munch!",
