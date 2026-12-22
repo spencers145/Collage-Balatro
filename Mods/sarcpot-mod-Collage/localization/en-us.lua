@@ -115,7 +115,7 @@ return {
             },
             c_sarc_greenpath = {
                 name = '"View from Greenpath"',
-                text = {{"Create an {C:uncommon}Uncommon Tag{}"},
+                text = {{"Create an {C:rare}Rare Tag{}"},
                 {"Gain {C:money}+#1#${}"}}
             },
             c_sarc_haven= {
@@ -210,8 +210,8 @@ return {
                 name = 'Frozen Diary',
                 text = {
                     "Enhances {C:attention}#1#{}",
-                    "selected card to a",
-                    "{C:blue}Luminice Card{}"
+                    "selected cards to",
+                    "{C:blue}Luminice Cards{}"
                 }
             },
             
