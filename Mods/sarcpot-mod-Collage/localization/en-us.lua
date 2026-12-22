@@ -136,7 +136,7 @@ return {
                 name = "Monarch's Funds",
                 text = {
                     {"Gain {C:money}+#1#${}"},
-                    {"{C:money}+$5{} more each use",
+                    {"{C:money}+$8{} more each use",
                     "{C:inactive}(Max of {C:money}#2#${}{C:inactive}){}"}
                 }
             },
