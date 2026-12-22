@@ -4,7 +4,7 @@ SMODS.Consumable({
     atlas = 'consumables',
     pos = {x=1, y=2},
     discovered = false,
-    config = {mod_conv = "m_sarc_luminice", max_highlighted = 3},
+    config = {mod_conv = "m_sarc_luminice", max_highlighted = 2},
     effect = 'Enhance',
     cost = 3,
     in_pool = function (self, args)

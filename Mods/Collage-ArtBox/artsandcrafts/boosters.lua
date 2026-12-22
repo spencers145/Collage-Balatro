@@ -50,9 +50,9 @@ SMODS.Booster {
         ease_background_colour{new_colour = HEX("a4455d"), special_colour = HEX("be5e6e"), contrast = 2}
     end,
 
-    weight = 1.5,
+    weight = 2,
     get_weight = function(self)
-        return collage_ease_weight(3, 5, 1.75, 4)
+        return collage_ease_weight(3, 5, 2, 4)
     end,
 
     cost = 4,
@@ -114,7 +114,7 @@ SMODS.Booster {
 
     weight = 1.5,
     get_weight = function(self)
-        return collage_ease_weight(3, 5, 1.75, 4)
+        return collage_ease_weight(3, 5, 2, 4)
     end,
 
     cost = 4,
@@ -176,7 +176,7 @@ SMODS.Booster {
 
     weight = 1.5,
     get_weight = function(self)
-        return collage_ease_weight(3, 5, 1.75, 4)
+        return collage_ease_weight(3, 5, 2, 4)
     end,
 
     cost = 6,
@@ -238,7 +238,7 @@ SMODS.Booster {
 
     weight = 0.75,
     get_weight = function(self)
-        return collage_ease_weight(3, 5, 0.875, 4)
+        return collage_ease_weight(3, 5, 0.5, 4)
     end,
 
     cost = 8,

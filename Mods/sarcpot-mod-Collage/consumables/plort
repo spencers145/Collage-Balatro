@@ -8,7 +8,7 @@ SMODS.Consumable({
     set = 'travel',
     atlas = 'consumables',
     pos = { x = 1, y = 1 },
-    config = { dollars = 2 },
+    config = { dollars = 4 },
     loc_vars = function(self, info_queue)
         return { vars = { self.config.dollars}}
     end,
