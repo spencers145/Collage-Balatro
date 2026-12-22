@@ -1455,8 +1455,8 @@
             return collage_ease_weight(60, 80, 0.17, 4, 3)
         end,
         atlas = 'tma_tarot',
-        cost = 8,
-        weight = 0.17,
+        cost = 6,
+        weight = 0.25,
         pos = { x = 0, y = 3 },
         loc_vars = function(self, info_queue, card)
             return {vars = {card.config.center.config.choose, card.ability.extra}}
@@ -1479,8 +1479,8 @@
             return collage_ease_weight(60, 80, 0.17, 4, 3)
         end,
         atlas = 'tma_tarot',
-        cost = 8,
-        weight = 0.17,
+        cost = 6,
+        weight = 0.25,
         pos = { x = 1, y = 3 },
         loc_vars = function(self, info_queue, card)
             return {vars = {card.config.center.config.choose, card.ability.extra}}
@@ -1503,8 +1503,8 @@
             return collage_ease_weight(60, 80, 0.17, 4, 3)
         end,
         atlas = 'tma_tarot',
-        cost = 10,
-        weight = 0.17,
+        cost = 8,
+        weight = 0.25,
         pos = { x = 2, y = 3 },
         loc_vars = function(self, info_queue, card)
             return {vars = {card.config.center.config.choose, card.ability.extra}}
@@ -1527,8 +1527,8 @@
             return collage_ease_weight(60, 80, 0.085, 4, 3)
         end,
         atlas = 'tma_tarot',
-        cost = 12,
-        weight = 0.085,
+        cost = 10,
+        weight = 0.125,
         pos = { x = 3, y = 3 },
         loc_vars = function(self, info_queue, card)
             return {vars = {card.config.center.config.choose, card.ability.extra}}
