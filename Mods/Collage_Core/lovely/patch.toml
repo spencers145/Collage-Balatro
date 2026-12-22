@@ -670,7 +670,8 @@ payload = '''elseif v.set == 'Joker' and (not v.enhancement_gate or collage_ease
         if match then
             add = true
         else
-            add = collage_ease_pool(0, 200, 100, nil, 0.12)
+            add = pseudorandom(pseudoseed('collage_ease_pool')) <= 0.2
+            -- collage_ease_pool(0, 200, 100, nil, 0.12)
         end
     else
         add = true

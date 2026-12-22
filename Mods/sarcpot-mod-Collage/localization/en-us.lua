@@ -171,7 +171,9 @@ return {
             c_sarc_plort = {
                 name = 'Pink Plort',
                 text = {
-                    "{C:money}+#1#${} after hand",
+                    "{C:white,X:mult}X#1#{} Mult while",
+                    "held in consumables",
+                    "and {C:money}+#2#${} after hand",
                 }
             },
             c_sarc_slay_the_spire = {
@@ -239,8 +241,7 @@ return {
                 name = 'Slime Card',
                 text = {
                     "When held in hand,",
-                    "{C:green}#1# in #2#{} chance to give {C:money}$2{}",
-                    "by creating a {C:attention}Pink Plort{}",
+                    "create a {C:attention}Pink Plort{}",
                     "{C:inactive}(Must have room)",
                     "{C:inactive}(Once per round)"
                 }
