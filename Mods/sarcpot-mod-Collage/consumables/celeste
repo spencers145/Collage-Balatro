@@ -4,7 +4,7 @@ SMODS.Consumable({
     atlas = 'consumables',
     pos = {x=1, y=0},
     discovered = false,
-    config = {mod_conv = "m_sarc_strawberry", max_highlighted = 2},
+    config = {mod_conv = "m_sarc_strawberry", max_highlighted = 3},
     effect = 'Enhance',
     cost = 3,
     loc_vars = function(self, info_queue)

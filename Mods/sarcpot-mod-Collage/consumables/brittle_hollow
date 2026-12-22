@@ -9,7 +9,7 @@ SMODS.Consumable({
     discovered = false,
     config = {
         count = 2,
-        level_up_triggers = 2
+        level_up_triggers = 3
     },
     keep_on_use = function(self, card)
         return false

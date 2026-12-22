@@ -52,10 +52,10 @@ SMODS.Booster {
 
     weight = 2.2,
     get_weight = function(self)
-        return collage_ease_weight(40, 60, 2.2, 4)
+        return collage_ease_weight(40, 60, 1.6, 4)
     end,
 
-    cost = 4,
+    cost = 5,
 
     in_pool = function()
         return true

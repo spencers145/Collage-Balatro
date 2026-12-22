@@ -8,7 +8,7 @@ SMODS.Consumable({
     },
     discovered = false,
     config = {
-        targets = 3,
+        targets = 4,
         max_highlighted = 3
     },
     loc_vars = function(self, info_queue)

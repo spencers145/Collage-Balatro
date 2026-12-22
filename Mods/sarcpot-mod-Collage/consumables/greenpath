@@ -8,11 +8,11 @@ SMODS.Consumable({
     },
     discovered = false,
     config = {
-        money = 6
+        money = 8
     },
     loc_vars = function(self, info_queue)
         info_queue[#info_queue + 1] = {
-            key = 'tag_uncommon',
+            key = 'tag_rare',
             set = 'Tag'
         }
         return {
@@ -35,7 +35,7 @@ SMODS.Consumable({
                 play_sound('generic1', 0.9 + math.random() * 0.1, 0.8)
                 play_sound('holo1', 1.2 + math.random() * 0.1, 0.4)
                 card:juice_up(0.3, 0.5)
-                add_tag(Tag('tag_uncommon'))
+                add_tag(Tag('tag_rare'))
                 return true
             end
         }))

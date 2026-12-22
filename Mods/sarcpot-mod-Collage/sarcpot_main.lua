@@ -197,7 +197,7 @@ function SMODS.current_mod.reset_game_globals(run_start)
         G.GAME.kingdom_count = 0
         G.GAME.brittle_hollow_count = 0
         G.GAME.undertale_count = 0
-        G.GAME.undertale_limit = 2
+        G.GAME.undertale_limit = 1
 
     end
 end
