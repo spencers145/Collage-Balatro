@@ -2535,7 +2535,7 @@ SMODS.Joker {
                 end
             }))
         end
-        if context.money_altered and not context.blueprint and context.amount < 0 and not card.ability.extra.immune then
+        if context.money_altered and not context.blueprint and to_big(context.amount) < to_big(0) and not card.ability.extra.immune then
             SMODS.destroy_cards(card, nil, nil, true)
             return {
                 message = localize('piggy_bank_break')
