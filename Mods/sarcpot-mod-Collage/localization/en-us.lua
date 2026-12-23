@@ -77,6 +77,7 @@ return {
                     --[["{C:attention}Add{} a {C:red}Red{}, {C:blue}Blue{}, {C:purple}Purple{} or {C:gold}Gold{} seal" ,
                     "to {C:attention}#1#{} selected card in your hand",]]
                     "Create a {C:attention}Standard Tag{}",
+                    "and a {C:attention}Filigree Tag{}"
                 }
             },
             c_sarc_celeste = {

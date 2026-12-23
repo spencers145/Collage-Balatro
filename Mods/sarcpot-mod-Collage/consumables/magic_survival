@@ -4,7 +4,7 @@ SMODS.Consumable({
     atlas = 'consumables',
     pos = { x =3, y = 2 },
     discovered = false,
-    config = { limit = 5, ante = 0 },
+    config = { limit = 8, ante = 0 },
     loc_vars = function(self, info_queue)
         self.config.ante = math.min(self.config.limit, G.GAME.round_resets.ante)
         return { vars = { self.config.limit, self.config.ante  } }

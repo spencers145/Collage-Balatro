@@ -17,6 +17,7 @@ SMODS.Consumable({
         --info_queue[#info_queue + 1] = {set = 'Other', key = 'purple_seal'}
         --info_queue[#info_queue + 1] = {set = 'Other', key = 'gold_seal'}
         info_queue[#info_queue+1] = {set = 'Tag', key = 'tag_standard'}
+        info_queue[#info_queue+1] = {set = 'Tag', key = 'tag_bunc_filigree'}
         --return {
         --    vars = {self.config.max_highlighted}
         --}
@@ -39,6 +40,7 @@ SMODS.Consumable({
                 play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
                 card:juice_up(0.3, 0.5)
                 add_tag(Tag('tag_standard'))
+                add_tag(Tag('tag_bunc_filigree'))
                 return true
             end
         }))

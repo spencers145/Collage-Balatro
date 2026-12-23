@@ -8,7 +8,7 @@ SMODS.Consumable({
     },
     discovered = false,
     config = {
-        money = 8
+        money = 6
     },
     loc_vars = function(self, info_queue)
         info_queue[#info_queue + 1] = {
