@@ -7924,7 +7924,7 @@ for i = 1, 4 do -- Virtual
             return {key = (self.key == 'p_bunc_virtual_1' or self.key == 'p_bunc_virtual_2') and 'p_bunc_virtual_normal' or self.key, vars = {self.config.choose, self.config.extra}}
         end,
 
-        config = {extra = i <= 2 and 2 or 4, choose = i <= 3 and 1 or 2},
+        config = {extra = i <= 2 and 3 or 5, choose = i <= 3 and 1 or 2},
 
         weight = i <= 2 and 0.14 or i == 3 and 0.1 or 0.06,
         get_weight = function(self)
