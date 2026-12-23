@@ -8,9 +8,9 @@ SMODS.Consumable({
     set = 'travel',
     atlas = 'consumables',
     pos = { x = 1, y = 1 },
-    config = { dollars = 1, x_mult = 1.5 },
+    config = { dollars = 2, chips = 40 },
     loc_vars = function(self, info_queue)
-        return { vars = { self.config.x_mult , self.config.dollars }}
+        return { vars = { self.config.chips , self.config.dollars }}
     end,
     cost = 2,
     no_collection = true,
@@ -26,7 +26,7 @@ SMODS.Consumable({
     calculate = function (self, card, context)
         if context.joker_main then
             return {
-                x_mult = self.config.x_mult
+                chips = self.config.chips
             }
         end
     end,

@@ -171,7 +171,7 @@ return {
             c_sarc_plort = {
                 name = 'Pink Plort',
                 text = {
-                    "{C:white,X:mult}X#1#{} Mult while",
+                    "{C:chips}+#1#{} Chips while",
                     "held in consumables",
                     "and {C:money}+#2#${} after hand",
                 }
