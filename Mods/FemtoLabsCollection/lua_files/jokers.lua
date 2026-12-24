@@ -3219,15 +3219,14 @@ end
 
 local dancer = SMODS.Joker({
 	key = "dancer",
-    config = {extra = {dollars = 20}},
+    config = {extra = {mult = 12}},
 	pos = {x = 6, y = 5},
 	loc_txt = { 
         name = 'Dancer',
         text = {
-	"If the {C:attention}first hand{} of {C:attention}Ante",
-    "is a hand that hasn't",
-    "been played yet, gain {C:money}$#1#{}",
-    "{C:chips,s:0.8}Concept, Art: ABuffZucchini"
+            "{C:mult}+#1#{} Mult if {C:attention}poker hand{} is not",
+            "your {C:attention}most played{}",
+            "{C:chips,s:0.8}Art: ABuffZucchini"
         }
     },
 	rarity = 1,
@@ -3242,16 +3241,34 @@ local dancer = SMODS.Joker({
 dancer.loc_vars = function(self, info_queue, card)
     return {
         vars = {
-            card.ability.extra.dollars
+            card.ability.extra.mult
         }
     }
 end
 
 dancer.calculate = function(self, card, context)
-    if context.before and context.cardarea == G.jokers and G.GAME.hands[context.scoring_name].played <= 1 and not G.GAME.flc_first_hand_of_ante_played then
-        return {
-            dollars = card.ability.extra.dollars
-        }
+    if context.joker_main and G.GAME.hands[context.scoring_name].played then
+        -- code taken by base4 from paperback moving out (thanks)
+
+        local other_played_count = 0 -- calculate highest played count for other hands
+        for k, v in pairs(G.GAME.hands) do
+            if v.visible and k ~= G.GAME.last_hand_played then
+                if v.played > other_played_count then
+                    other_played_count = v.played
+                end
+            end
+        end
+
+        if G.GAME.hands[G.GAME.last_hand_played].played > other_played_count then
+            -- If last hand played has a greater count than all others, it is most played. Exit
+            -- (Must be strictly bigger: this play incremented the count already)
+            return
+        else
+            return {
+                mult = card.ability.extra.mult
+            }
+        end
+        
     end
 end
 
