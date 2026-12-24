@@ -5,7 +5,7 @@ SMODS.Consumable {
     atlas = "TextureAtlasConsumables",
     discovered = false,
     pools = { ["c_Visibility"] = true },
-    config = { extra = { current = 0, max = 25 } },
+    config = { extra = { current = 0, max = 30 } },
     loc_vars = function(self, info_queue, card)
         return { vars = { card.ability.extra.current, card.ability.extra.max } }
     end,
