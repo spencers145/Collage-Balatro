@@ -7925,9 +7925,9 @@ for i = 1, 4 do -- Virtual
         end,
 
         config = {
-            extra = i <= 2 and 3
+            extra = i <= 2 and 2
                 + (G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers['v_bunc_arcade_machine'] and 1 or 0)
-            or 5
+            or 4
                 + (G.GAME and G.GAME.used_vouchers and G.GAME.used_vouchers['v_bunc_arcade_machine'] and 1 or 0),
             choose = i <= 3 and 1 or 2},
 
