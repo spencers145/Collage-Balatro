@@ -475,7 +475,7 @@
                 end
             )}))
             return true
-        elseif consumable_card.ability.set == 'MinorArcana' and consumable_card.config.center.key ~= "c_paperback_eight_of_swords" then
+        elseif consumable_card.ability.set == 'paperback_minor_arcana' and consumable_card.config.center.key ~= "c_paperback_eight_of_swords" then
             G.E_MANAGER:add_event(Event({
                 trigger = 'before',
                 delay = 0.3,
@@ -1460,7 +1460,7 @@
         shop_rate = 0
     }
 
-    SMODS.Booster{
+    --[[SMODS.Booster{
         key = 'audio_basic1',
         config = {extra = 3, choose = 1},
         discovered = false,
@@ -1554,7 +1554,7 @@
             return create_card("Statement", G.pack_cards, nil, nil, true, true, nil, "tma_audio")
         end,
         group_key = "k_tma_audio_pack",
-    }
+    }]]
 
     -- Nightfall
     SMODS.Consumable {
@@ -1602,9 +1602,9 @@
                             end
                         }))
 
-                        if SMODS.pseudorandom_probability(card, pseudoseed('tma_nightfall_glitter'), 1, 15, 'tma_nightfall_glitter', true) then
+                        if SMODS.pseudorandom_probability(card, pseudoseed('tma_nightfall_glitter'), 1, 10, 'tma_nightfall_glitter', true) then
                             v:set_edition('e_bunc_glitter')
-                        elseif SMODS.pseudorandom_probability(card, pseudoseed('tma_nightfall_foil'), 1, 4, 'tma_nightfall_foil', true) then
+                        elseif SMODS.pseudorandom_probability(card, pseudoseed('tma_nightfall_foil'), 1, 3, 'tma_nightfall_foil', true) then
                             v:set_edition('e_foil')
                         end
                     end
@@ -1674,9 +1674,9 @@
                             end
                         }))
 
-                        if SMODS.pseudorandom_probability(card, pseudoseed('tma_burnout_poly'), 1, 25, 'tma_burnout_poly', true) then
+                        if SMODS.pseudorandom_probability(card, pseudoseed('tma_burnout_poly'), 1, 15, 'tma_burnout_poly', true) then
                             v:set_edition('e_polychrome')
-                        elseif SMODS.pseudorandom_probability(card, pseudoseed('tma_burnout_holo'), 1, 5, 'tma_burnout_holo', true) then
+                        elseif SMODS.pseudorandom_probability(card, pseudoseed('tma_burnout_holo'), 1, 4, 'tma_burnout_holo', true) then
                             v:set_edition('e_holo')
                         end
                     end
