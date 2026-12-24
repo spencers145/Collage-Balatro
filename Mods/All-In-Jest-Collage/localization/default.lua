@@ -4213,22 +4213,15 @@ return {
             c_aij_scopophobia = {
                 name = 'Scopophobia',
                 text = {
-                    {'Tries to {C:red}destroy{}',
-                    'a random {C:attention}Joker'},
-                    {'Create up to {C:attention}2',
-                    'random {C:attention}Statements',
-                    '{C:inactive}(Must have room)'}
+                    '{C:purple,E:1}Rot{} all held',
+                    'consumables'
                 }
             },
             c_aij_reshape = {
                 name = 'Reshape',
                 text = {
-                    {'{C:attention,E:1}Randomizes{} the suit and',
-                    'rank of all cards',
-                    'held in hand'},
-                    {'{C:attention,E:1}Randomizes{} the {C:attention}enhancement{},',
-                    '{C:dark_edition}edition{}, and {C:attention}seal{} of each card',
-                    'that {C:attention}already has one'}
+                    '{C:linked_group,E:1}Link together{} any',
+                    '{C:attention}2{} selected cards'
                 }
             },
             c_aij_palmistry = {
