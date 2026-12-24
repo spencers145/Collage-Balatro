@@ -13,7 +13,7 @@ local scopophobia = {
     end,
     in_pool = function (self, args)
         return G.PROFILES[G.SETTINGS.profile].career_stats.c_collage_wins >= 5
-            and #G.consumables.cards > 0
+            and #G.consumeables.cards > 0
     end,
     can_use = function(self, card)
         return #G.consumeables.cards > 0
