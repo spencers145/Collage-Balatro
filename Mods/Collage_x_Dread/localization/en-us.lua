@@ -79,8 +79,7 @@ return {
 					"Has a unique effect",
 					"{s:0.2} {}",
 					"Only obtainable by",
-					"converting consumables with",
-					"certain {C:attention}Jokers{}"
+					"converting consumables"
 				}
 			}
 		}
