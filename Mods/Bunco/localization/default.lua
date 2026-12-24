@@ -1934,8 +1934,9 @@ return {
             v_bunc_arcade_machine = {
                 ['name'] = 'Arcade Machine',
                 ['text'] = {
-                    [1] = '{C:bunco_virtual_dark}Virtual Packs',
-                    [2] = 'appear {C:attention}4X{} more often'
+                    [1] = '{C:bunco_virtual_dark}Virtual Packs{} appear',
+                    [2] = '{C:attention}4X{} more often and',
+                    [3] = 'contain {C:attention}1{} more card'
                 },
                 ['unlock'] = {
                     [1] = "Open a",
