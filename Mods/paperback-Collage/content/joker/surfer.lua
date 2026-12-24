@@ -3,12 +3,12 @@ SMODS.Joker {
   config = {
     extra = {
       mult = 0,
-      a_mult_held = 1,
+      a_mult_held = 2,
       --a_chips_scored = 5,
       rank = "10",
     }
   },
-  rarity = 1,
+  rarity = 2,
   pos = { x = 5, y = 10 },
   atlas = 'jokers_atlas',
   cost = 5,
