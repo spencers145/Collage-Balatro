@@ -2260,7 +2260,7 @@ payload = '''end'''
 [[patches]]
 [patches.pattern]
 target = 'card.lua'
-pattern = "SMODS.calculate_context({open_booster = true, card = self})"
+pattern = "self.opening = true"
 position = 'after'
 match_indent = true
 payload = '''
