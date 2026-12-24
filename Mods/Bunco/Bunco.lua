@@ -7926,9 +7926,9 @@ for i = 1, 4 do -- Virtual
 
         config = {extra = i <= 2 and 3 or 5, choose = i <= 3 and 1 or 2},
 
-        weight = i <= 2 and 0.14 or i == 3 and 0.1 or 0.06,
+        weight = i <= 2 and 0.28 or i == 3 and 0.14 or 0.07,
         get_weight = function(self)
-            local new_weight = collage_ease_weight(40, 80, i <= 2 and 0.14 or i == 3 and 0.1 or 0.06, 8, 1) * (G.GAME.used_vouchers['v_bunc_arcade_machine'] and 5 or 1)
+            local new_weight = collage_ease_weight(50, 90, i <= 2 and 0.28 or i == 3 and 0.14 or 0.07, 8, 1) * (G.GAME.used_vouchers['v_bunc_arcade_machine'] and 4 or 1)
             return new_weight
         end,
 
