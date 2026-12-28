@@ -1,7 +1,7 @@
 SMODS.Enhancement({
   key = "clay",
   atlas = "states_atlas",
-  pos = { x = 0, y = 2 },
+  pos = { x = 0, y = 1 },
   sprite_args = {
     states = {
       base = {
