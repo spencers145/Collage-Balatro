@@ -20,7 +20,7 @@ SMODS.Joker {
     end,
 
     in_pool = function(self, card, context)
-        for key, value in pairs(G.playing_card) do
+        for key, value in pairs(G.playing_cards) do
             if SMODS.has_no_rank(value) then
                 return true
             end
