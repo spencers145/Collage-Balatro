@@ -1,8 +1,16 @@
 return {
     bundles = {
         appetizers = true,
-        fables = true,
         jesters = true,
-        normalities = true
-    }
+        artisans = true,
+        normalities = true,
+        fables = true,
+        flats = true,
+        minnows = true,
+        coupons = true,
+        enemies = true
+    },
+    custom_sounds = true,
+    evil_dih = false,
+    dih_jiggle = false
 }

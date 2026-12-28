@@ -12,21 +12,24 @@ local function suit_count()
     return count
 end
 
-SMODS.Joker {
-    key = "f_narr",
+BundlesOfFun.Joker {
+    key = "narr",
     name = "Narr",
+    bundle = "fables",
     config = {
         extra = { 
-            xmult_mod = 0.01,
+            xmult_mod = 0.02,
             xmult = 1
         } 
     },
-    pos = { x = 0, y = 4 },
-    soul_pos = { x = 0, y = 5 },
+    pos = { x = 0, y = 6 },
+    soul_pos = { x = 0, y = 7 },
+    attributes = { "xmult", "scaling", "suit", "full_deck" },
     cost = 20,
     rarity = 4,
     unlocked = false,
     blueprint_compat = true,
+    perishable_compat = false,
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
         return { 
@@ -55,18 +58,43 @@ SMODS.Joker {
                 xmult = card.ability.extra.xmult
             }
         end
+    end,
+    joker_display_def = function(JokerDisplay)
+        return {
+            text = {
+                {
+                    ref_table = "card.ability.extra",
+                    ref_value = "xmult",
+                    retrigger_type = "^",
+                    signed = true,
+                    colour = G.C.MULT
+                }
+            },
+            reminder_text = {
+                { text = "(" },
+                { ref_table = "card.joker_display_values", ref_value = "narr_suit" },
+                { text = ")" }
+            },
+            calc_function = function(card)
+                card.joker_display_values.narr_suit = localize(suit(), "suits_plural")
+            end,
+            style_function = function(card, text, reminder_text, extra)
+                if reminder_text and reminder_text.children[2] then
+                    reminder_text.children[2].config.colour = lighten(G.C.SUITS[suit()], 0.35)
+                end
+            end
+        }
     end
 }
 
 -- initialize suit at start of run
-local last_start_run = Game.start_run
+local bof_original_start_run = Game.start_run
 function Game:start_run(args)
-    local r = last_start_run(self, args)
+    local r = bof_original_start_run(self, args)
     G.E_MANAGER:add_event(Event({
         func = function()
             G.GAME.bof_narr_card = G.GAME.bof_narr_card or {}
-            G.GAME.bof_narr_card.suit = pseudorandom_element({ "Spades", "Hearts", "Clubs", "Diamonds" }, "j_bof_f_narr")
-            G.GAME.bof_bundles = copy_table(BundlesOfFun.config.bundles)
+            G.GAME.bof_narr_card.suit = pseudorandom_element({ "Spades", "Hearts", "Clubs", "Diamonds" }, "j_bof_narr")
             return true
         end,
         blocking = false

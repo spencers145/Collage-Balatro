@@ -1,39 +1,51 @@
-SMODS.Joker({
-
-	key = "j_hotboxer",
+BundlesOfFun.Joker {
+	key = "hotboxer",
 	name = "Hotboxer",
+	bundle = "jesters",
 	config = {
 		extra = {
-			max_highlighted = 1,
-		},
+			shop_size = 1,
+			value_mod = 1
+		}
 	},
-	pos = { x = 0, y = 3 },
-	cost = 8,
+	pos = { x = 9, y = 2 },
+	attributes = { "generation", "passive", "tarot" },
+	cost = 7,
 	rarity = 2,
-	blueprint_compat = true,
+	blueprint_compat = false,
 	atlas = "joker",
 	loc_vars = function(self, info_queue, card)
 		return {
-			vars = { card.ability.extra.max_highlighted },
+			vars = {
+				card.ability.extra.shop_size,
+				card.ability.extra.value_mod
+			}
 		}
 	end,
-	calculate = function(self, card, context)
-		if context.pre_discard and #context.full_hand == card.ability.extra.max_highlighted and G.GAME.current_round.discards_left == 1 then
-			if pseudorandom_element({"copy", "destroy" }, pseudoseed("j_bof_j_hotboxer")) == "copy" then
-				local new_card = copy_card(context.full_hand[1])
-				G.deck.config.card_limit = G.deck.config.card_limit + 1
-				table.insert(G.playing_cards, new_card)
-				new_card:add_to_deck()
-				G.deck:emplace(new_card)
-				return {
-					message = localize("k_copied_ex"),
-				}
-			else
-                SMODS.destroy_cards(context.full_hand[1])
-                return {
-                    message = localize("k_bof_destroyed")
-                }
+	add_to_deck = function(self, card, from_debuff)
+		G.E_MANAGER:add_event(Event({
+            func = function()
+                change_shop_size(card.ability.extra.shop_size)
+                return true
             end
+        }))
+	end,
+	calculate = function(self, card, context)
+		if context.buying_card and context.card.ability.set == "Tarot" then
+			card.ability.extra_value = card.ability.extra_value - card.ability.extra.value_mod
+			card:set_cost()
+			return {
+				message = localize("k_val_down_ex"),
+				colour = G.C.RED
+			}
 		end
 	end,
-})
+	remove_from_deck = function(self, card, from_debuff)
+		G.E_MANAGER:add_event(Event({
+            func = function()
+                change_shop_size(-card.ability.extra.shop_size)
+                return true
+            end
+        }))
+	end
+}

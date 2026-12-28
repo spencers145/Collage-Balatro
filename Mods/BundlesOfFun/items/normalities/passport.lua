@@ -1,17 +1,20 @@
-SMODS.Joker {
-    key = "n_passport",
+BundlesOfFun.Joker {
+    key = "passport",
     name = "Passport",
+    bundle = "normalities",
     config = {
         extra = {
-            chips_mod = 20,
+            chips_mod = 30,
             chips = 0,
             gonna_go = true
         }
     },
-    pos = { x = 8, y = 3 },
-    cost = 5,
+    pos = { x = 3, y = 5 },
+    attributes = { "chips", "scaling", "passive" },
+    cost = 7,
     rarity = 3,
     blueprint_compat = true,
+    perishable_compat = false,
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
         return {
@@ -39,9 +42,22 @@ SMODS.Joker {
             })
         end
         if context.joker_main then
-            return{
+            return {
                 chips = card.ability.extra.chips
             }
         end
+    end,
+    joker_display_def = function(JokerDisplay)
+        return {
+            text = {
+                {
+                    ref_table = "card.ability.extra",
+                    ref_value = "chips",
+                    signed = true,
+                    retrigger_type = "*",
+                    colour = G.C.CHIPS
+                }
+            }
+        }
     end
 }

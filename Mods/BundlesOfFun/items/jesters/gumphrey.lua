@@ -1,15 +1,17 @@
-SMODS.Joker {
-    key = "j_gumphrey",
+BundlesOfFun.Joker {
+    key = "gumphrey",
     name = "Gumphrey",
+    bundle = "jesters",
     config = {
         extra = {
             mult_mod = 2,
             mult = 0
         }
     },
-    pos = { x = 1, y = 1 },
-    cost = 5,
-    rarity = 2,
+    pos = { x = 14, y = 1 },
+    attributes = { "mult", "full_deck", "enhancements" },
+    cost = 4,
+    rarity = 1,
     blueprint_compat = true,
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
@@ -29,14 +31,7 @@ SMODS.Joker {
         }
     end,
     calculate = function(self, card, context)
-        if context.joker_main then
-            return {
-                mult = card.ability.extra.mult
-            }
-        end
-    end,
-    update = function(self, card, dt)
-        if G.playing_cards ~= nil then
+        if G.playing_cards then
             local enhanced_count = 0
             for k, v in pairs(G.playing_cards) do
                 if next(SMODS.get_enhancements(v)) then
@@ -45,5 +40,35 @@ SMODS.Joker {
             end
             card.ability.extra.mult = enhanced_count * card.ability.extra.mult_mod
         end
+        if context.joker_main then
+            return {
+                mult = card.ability.extra.mult
+            }
+        end
+    end,
+    joker_display_def = function(JokerDisplay)
+        return {
+            text = {
+                {
+                    ref_table = "card.ability.extra",
+                    ref_value = "mult",
+                    retrigger_type = "*",
+                    signed = true,
+                    colour = G.C.MULT
+                }
+            }
+        }
     end
 }
+
+-- gumphrey and bearded joker have the same effect so disable bearded
+if SMODS.find_mod("allinjest") then
+    SMODS.Joker:take_ownership("aij_bearded_joker", {
+        in_pool = function(self, args)
+            return false
+        end,
+        no_collection = function()
+            return true
+        end
+    })
+end

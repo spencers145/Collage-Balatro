@@ -1,36 +1,41 @@
-SMODS.Joker {
-    key = "a_durian",
+BundlesOfFun.Joker {
+    key = "durian",
     name = "Durian",
-    pos = { x = 6, y = 0 },
-    cost = 3,
-    rarity = 1,
+    bundle = "appetizers",
+    pos = { x = 4, y = 0 },
+    attributes = { "generation", "tarot", "on_sell", "food" },
+    cost = 5,
+    rarity = 2,
     blueprint_compat = true,
+    eternal_compat = false,
     atlas = "joker",
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = G.P_CENTERS.c_fool
     end,
     calculate = function(self, card, context)
         if context.selling_self then
-            for i = 1, G.consumeables.config.card_limit - #G.consumeables.cards do
-                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
+            local num_cards = math.min(100, G.consumeables.config.card_limit - #G.consumeables.cards)
+            if num_cards > 0 then
+                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + num_cards
                 G.E_MANAGER:add_event(Event({
                     func = (function()
-                        G.E_MANAGER:add_event(Event({
-                            func = function()
-                                SMODS.add_card {
-                                    key = "c_fool",
-                                    key_append = "bof_a_durian"
-                                }
-                                G.GAME.consumeable_buffer = 0
-                                return true
-                            end
-                        }))
-                        SMODS.calculate_effect({ message = localize("k_plus_tarot"), colour = G.C.SECONDARY_SET.Tarot }, context.blueprint_card or card)
+                        for i = 1, num_cards do
+                            SMODS.add_card {
+                                key = "c_fool",
+                                key_append = "j_bof_durian"
+                            }
+                        end
+                        G.GAME.consumeable_buffer = 0
+                        -- on the first day of christmas, my true love gave to me
+                        local a_partridge_in_a_pear_tree = context.blueprint_card or card
+                        SMODS.calculate_effect({ message = "+" .. num_cards .. " Fool" .. (num_cards > 1 and "s" or ""), colour = G.C.SECONDARY_SET.Tarot }, a_partridge_in_a_pear_tree)
                         return true
                     end)
                 }))
             end
             return nil, true
         end
+    end,
+    joker_display_def = function(JokerDisplay)
     end
 }

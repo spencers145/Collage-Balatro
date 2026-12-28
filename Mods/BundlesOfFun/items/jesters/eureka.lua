@@ -1,8 +1,13 @@
-SMODS.Joker {
-    key = "j_eureka",
+BundlesOfFun.Joker {
+    key = "eureka",
     name = "Emmanuel E. \"Eureka\"",
-    pos = { x = 6, y = 1 },
-    cost = 10,
+    bundle = "jesters",
+    pos = { x = 8, y = 1 },
+    attributes = { "passive", "tarot", "planet", "spectral", "fish" },
+    cost = 7,
     rarity = 3,
-    atlas = "joker"
+    blueprint_compat = false,
+    atlas = "joker",
+    joker_display_def = function(JokerDisplay)
+    end
 }
