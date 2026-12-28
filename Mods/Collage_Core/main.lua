@@ -13,6 +13,8 @@ G.FUNCS.true_back_button = function()
     G.SETTINGS.paused = false
     G.SETTINGS.badge_tutorial = true
     G.SETTINGS.tutorial_complete = true -- kill jimbo 4ever
+    G.SETTINGS.tutorial_progress = nil -- kill him even more
+    G:save_settings() -- be sure of it
     G.FUNCS:exit_overlay_menu()
 end
 
@@ -253,6 +255,7 @@ function Game:main_menu(change_context)
     if not self.SETTINGS.badge_tutorial or not G.SETTINGS.tutorial_complete then
         G.FUNCS.collage_tutorial()
     end
+    self.SETTINGS.tutorial_progress = nil -- NO TUTORIALS!!! FOREVER!!!
 end
 
 
