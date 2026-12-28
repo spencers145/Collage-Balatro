@@ -1345,7 +1345,7 @@
     }
 
     -- Dead Man's Hand
-    SMODS.PokerHandPart{
+    --[[SMODS.PokerHandPart{
     key = 'deadhand',
     func = function(hand)
         local current_cards = {}
@@ -1421,7 +1421,7 @@
             end
         end
         return ret
-    end
+    end]]
 
     -- Statements
 
