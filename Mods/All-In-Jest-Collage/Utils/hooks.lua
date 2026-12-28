@@ -308,7 +308,7 @@ end
 local has_no_suit_ref = SMODS.has_no_suit
 function SMODS.has_no_suit(card)
     if SMODS.has_enhancement(card, 'm_aij_canvas') then
-        if card.area == G.hand or card.area == G.play then
+        if G.hand and G.play and (card.area == G.hand or card.area == G.play) then
             for k, v in pairs(G.play.cards) do
                 if v == card and v ~= G.play.cards[#G.play.cards] then
                     card.front_hidden = G.play.cards[k+1]:should_hide_front()
@@ -354,7 +354,7 @@ end
 local has_no_rank_ref = SMODS.has_no_rank
 function SMODS.has_no_rank(card)
     if SMODS.has_enhancement(card, 'm_aij_canvas') then
-        if card.area == G.hand or card.area == G.play then
+        if G.hand and G.play and (card.area == G.hand or card.area == G.play) then
             for k, v in pairs(G.play.cards) do
                 if v == card and v ~= G.play.cards[#G.play.cards] then
                     card.front_hidden = G.play.cards[k+1]:should_hide_front()
@@ -400,7 +400,7 @@ end
 local should_hide_front_ref = Card.should_hide_front
 function Card:should_hide_front()
   if SMODS.has_enhancement(self, 'm_aij_canvas') then
-    if self.area == G.hand or self.area == G.play then
+    if G.hand and G.play and (self.area == G.hand or self.area == G.play) then
         for k, v in pairs(G.play.cards) do
             if v == self and v ~= G.play.cards[#G.play.cards] then
                 return G.play.cards[k+1]:should_hide_front()
