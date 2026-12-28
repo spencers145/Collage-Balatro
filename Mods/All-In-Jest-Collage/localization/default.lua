@@ -4220,8 +4220,9 @@ return {
             c_aij_reshape = {
                 name = 'Reshape',
                 text = {
-                    '{C:linked_group,E:1}Link together{} any',
-                    '{C:attention}2{} selected cards'
+                    {'Select up to {C:attention}4{} cards'},
+                    {'{C:red}Destroy{} one random card',
+                    'and {C:linked_group,E:1}link together{} the rest'}
                 }
             },
             c_aij_palmistry = {
