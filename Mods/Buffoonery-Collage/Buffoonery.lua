@@ -143,8 +143,8 @@ function buf_get_stake_order(_stake)
 end
 
 function buf_get_new_boss()
-	G.GAME.perscribed_bosses = G.GAME.perscribed_bosses or {
-	}
+	G.GAME.perscribed_bosses = G.GAME.perscribed_bosses or {}
+
 	if G.GAME.perscribed_bosses and G.GAME.perscribed_bosses[G.GAME.round_resets.ante] then 
 		local ret_boss = G.GAME.perscribed_bosses[G.GAME.round_resets.ante] 
 		G.GAME.perscribed_bosses[G.GAME.round_resets.ante] = nil
@@ -185,7 +185,7 @@ function buf_get_new_boss()
 	end
 
 	local min_use = 100
-	for k, v in pairs(G.GAME.bosses_used) do
+	for k, v in pairs(G.GAME.bosses_used.boss) do
 		if eligible_bosses[k] then
 			eligible_bosses[k] = v
 			if eligible_bosses[k] <= min_use then 
@@ -201,7 +201,7 @@ function buf_get_new_boss()
 		end
 	end
 	local _, boss = pseudorandom_element(eligible_bosses, pseudoseed('boss'))
-	G.GAME.bosses_used[boss] = G.GAME.bosses_used[boss] + 1
+	G.GAME.bosses_used.boss[boss] = G.GAME.bosses_used.boss[boss] + 1
 	
 	G.GAME.cartomancer_bosses_list = G.GAME.cartomancer_bosses_list or {}
     G.GAME.cartomancer_bosses_list[#G.GAME.cartomancer_bosses_list+1] = boss
