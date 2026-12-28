@@ -1,7 +1,7 @@
 SMODS.current_mod.optional_features = function()
     return {
         retrigger_joker = true,
-        object_weights = true
+        --object_weights = true
     }
 end
 

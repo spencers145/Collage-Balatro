@@ -29,7 +29,7 @@ SMODS.Joker {
         }
     end,
 
-    calculate = function(self, card, context)
+    --[[calculate = function(self, card, context)
         if context.artb_pre_reroll and not card.ability.extra.active and not context.blueprint then
             if pseudorandom("backrooms") < card.ability.extra.odds then
                 card.ability.extra.active = true
@@ -65,5 +65,5 @@ SMODS.Joker {
         if context.modify_weights and context.pool_types['Edition'] and context.args and context.args.seed == 'edi1' then
             context.pool['e_negative'].weight = context.pool['e_negative'].weight * card.ability.extra.negative_odds
         end
-    end,
+    end,]]
 }
