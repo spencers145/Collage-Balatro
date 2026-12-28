@@ -102,26 +102,26 @@ return {
             j_bof_blueberries = {
                 name = "Blueberries",
                 text = {
-                    "Each {C:attention}card{} held in hand",
-                    "permanently gains {C:chips}+#1#{} Chip#<s>1#,",
-                    "decreases by {C:chips}-#2#{} Chip#<s>2#",
-                    "at end of round"
+                    {"Each {C:attention}card{} held in hand",
+                    "permanently gains {C:chips}+#1#{} Chips"},
+                    {"Decreases by {C:chips}-#2#{} Chips",
+                    "at end of round"}
                 }
             },
             j_bof_grapes = {
                 name = "Grapes",
                 text = {
-                    "{C:chips}+#1#{} Chip#<s>1#, {C:mult}+#2#{} Mult, {C:white,X:mult}X#3#{} Mult",
-                    "{C:red}Destroyed{} when {C:attention}Boss Blind{} is defeated"
+                    {"{C:chips}+#1#{} Chips, {C:mult}+#2#{} Mult, {C:white,X:mult}X#3#{} Mult"},
+                    {"Destroyed when {C:attention}Boss Blind{} is defeated"}
                 }
             },
             j_bof_leek = {
                 name = "Leek",
                 text = {
-                    "Increase all {C:attention}listed",
-                    "{C:green,E:1}probabilities{} by {C:green}+#1#{},",
-                    "decreases by {C:red}-#2#{} when",
-                    "a {C:green}probability{} succeeds",
+                    {"Increase all {C:attention}listed",
+                    "{C:green,E:1}probabilities{} by {C:green}+#1#"},
+                    {"Decreases by {C:red}-#2#{} when",
+                    "any {C:green}probability{} succeeds"},
                 }
             },
             j_bof_durian = {

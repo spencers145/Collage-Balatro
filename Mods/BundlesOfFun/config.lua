@@ -1,7 +1,7 @@
 return {
     bundles = {
         appetizers = true,
-        jesters = true,
+        jesters = false,
         artisans = true,
         normalities = true,
         fables = true,

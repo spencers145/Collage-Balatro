@@ -6,7 +6,6 @@
 --- MOD_DESCRIPTION: Some Jokers inspired by the Magnus Archives podcast
 --- BADGE_COLOR: 56A786
 --- VERSION: 1.1.1
---- DEPENDENCIES: [Talisman>=2.0.0-beta5]
 --- CONFLICTS: [CheesyJokers]
 
 ----------------------------------------------
