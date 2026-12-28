@@ -1,15 +1,23 @@
 function get_all_illegal_consumable_sets()
     return {
         "Myth",
+        "Myth",
         "Divine",
         "Divine",
-        "ortalab_loteria", -- maximum laziness pool weighting solution
+        "Divine",
+        "ortalab_loteria",
+        "ortalab_loteria",
         "ortalab_loteria",
         "paperback_minor_arcana",
+        "paperback_minor_arcana",
+        "BlackMarket",
         "BlackMarket",
         "Jesftful_Tarot",
-        --"Jesftful_Tarot"
+        "Jesftful_Tarot",
         "Statement",
+        "Statement",
+        "Fish",
+        "Fish"
     }
 end
 

@@ -10,7 +10,7 @@ BundlesOfFun.Consumable {
         card_limit = 1,
         extra = {
             chips = 30,
-            rounds_remaining = 4
+            rounds_remaining = 8
         }
     },
     cost = 4,

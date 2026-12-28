@@ -51,12 +51,20 @@ SMODS.Booster{
             })
         end
         local type = pseudorandom_element(_types, pseudoseed('bmp'))
-        return SMODS.create_card({
-            set = type,
-            area = G.pack_cards,
-            skip_materialize = true,
-            soulable = true,
-        })
+        if type == 'Fish' then
+            if SMODS.pseudorandom_probability(card, 'black_market_fishy', 1, 2, 'black_market_fishy', true) then
+                return BundlesOfFun.create_fish_pack_card('fish_s', 'bof_fis')
+            else
+                return BundlesOfFun.create_fish_pack_card('fish_b', 'bof_fis')
+            end
+        else
+            return SMODS.create_card({
+                set = type,
+                area = G.pack_cards,
+                skip_materialize = true,
+                soulable = true,
+            })
+        end
     end,
     select_card = (G.pack_cards and G.pack_cards.cards and G.pack_cards.highlighted[1].set == "Joker") and "joker" or 'consumeables',
 
@@ -102,12 +110,20 @@ SMODS.Booster{
             })
         end
         local type = pseudorandom_element(_types, pseudoseed('bmp'))
-        return SMODS.create_card({
-            set = type,
-            area = G.pack_cards,
-            skip_materialize = true,
-            soulable = true,
-        })
+        if type == 'Fish' then
+            if SMODS.pseudorandom_probability(card, 'black_market_fishy', 1, 2, 'black_market_fishy', true) then
+                return BundlesOfFun.create_fish_pack_card('fish_s', 'bof_fis')
+            else
+                return BundlesOfFun.create_fish_pack_card('fish_b', 'bof_fis')
+            end
+        else
+            return SMODS.create_card({
+                set = type,
+                area = G.pack_cards,
+                skip_materialize = true,
+                soulable = true,
+            })
+        end
     end,
     select_card = 'consumeables',
 
@@ -153,12 +169,20 @@ SMODS.Booster{
             })
         end
         local type = pseudorandom_element(_types, pseudoseed('bmp'))
-        return SMODS.create_card({
-            set = type,
-            area = G.pack_cards,
-            skip_materialize = true,
-            soulable = true,
-        })
+        if type == 'Fish' then
+            if SMODS.pseudorandom_probability(card, 'black_market_fishy', 1, 2, 'black_market_fishy', true) then
+                return BundlesOfFun.create_fish_pack_card('fish_s', 'bof_fis')
+            else
+                return BundlesOfFun.create_fish_pack_card('fish_b', 'bof_fis')
+            end
+        else
+            return SMODS.create_card({
+                set = type,
+                area = G.pack_cards,
+                skip_materialize = true,
+                soulable = true,
+            })
+        end
     end,
     select_card = 'consumeables',
 
