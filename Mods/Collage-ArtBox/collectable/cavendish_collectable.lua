@@ -2,8 +2,8 @@ SMODS.Consumable({
     key = 'cavendish_collectable',
     set = 'collectable',
     atlas = 'collectable_atlas',
-    pos = {x=5, y=14},
-    soul_pos = {x=5, y=15},
+    pos = {x=4, y=12},
+    soul_pos = {x=4, y=13},
     discovered = false,
     in_pool = function()
       return false

@@ -27,28 +27,23 @@ SMODS.Joker {
 
   calculate = function(self, card, context)
     if context.starting_shop then
-      local dollars = to_number(math.max(G.GAME.dollars - 10, 0))
-      local orig_dollars = dollars
+      local dollars = G.GAME.dollars
 
-      if dollars == 0 then
-        return
-      else
+      while dollars >= card.ability.extra.price do
+        dollars = dollars - card.ability.extra.price
+
         G.E_MANAGER:add_event(Event({
             trigger = 'after',
             delay = 0.4,
             func = function()
                 play_sound('timpani')
                 card:juice_up(0.3, 0.5)
-                if G.GAME.dollars ~= 10 then
-                    ease_dollars(-orig_dollars, true)
+                if G.GAME.dollars ~= 0 then
+                    ease_dollars(-G.GAME.dollars, true)
                 end
                 return true
             end
         }))
-      end
-
-      while dollars >= card.ability.extra.price do
-        dollars = dollars - card.ability.extra.price
 
         G.E_MANAGER:add_event(Event({
           trigger = 'after',

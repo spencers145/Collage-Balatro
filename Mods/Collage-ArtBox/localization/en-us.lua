@@ -1,39 +1,50 @@
 return {
     misc = {
         dictionary = {
+            -- Messages
             artb_bonk = "Bonk!",
-            artb_collectable_shine = 'Enable Collectable Shine',
             artb_caught = "Caught!",
             artb_wow = "WOW!",
             artb_miss = "Miss!",
-            artb_arts_crafts_pack = "Arts & Crafts Pack",
             artb_plus_art = "Supplies!",
             artb_plus_tag = "+1 Tag",
+            artb_wood = "Chipped!",
             artb_wild = "Wild",
-            artb_hungry="Hungry!",
-            artb_fed="Fed!",
-            artb_starved="Starved :(",
-            artb_protoplanet="Protoplanet",
-            artb_stolen="Stolen!",
+            artb_hungry = "Hungry!",
+            artb_fed = "Fed!",
+            artb_starved = "Starved :(",
+            artb_stolen = "Stolen!",
+            artb_fill = "Fill!",
+            artb_empty = "Empty",
+            artb_fired = "Fired!",
+            artb_bug = "Bug!",
+            artb_molded = "Clay!",
+            artb_stained = "Stained!",
+            artb_lost = "Lost",
+            artb_spored = "Spored",
+            artb_shroom = "You cannot kill me in a way that matters",
+            artb_chiseled = 'Chiseled',
+            artb_lucky = 'Lucky!',
+
+            -- UI Labels
+            artb_arts_crafts_pack = "Arts & Crafts Pack",
+            artb_protoplanet = "Protoplanet",
+            artb_ranks_triggered = 'Ranks triggered: ',
+
             artb_null_hand_toggle = "Toggle Null Hand",
             artb_menu = "Toggle Custom Menu",
-            artb_fill= "Fill!",
-            artb_empty= "Empty",
-            artb_fired= "Fired!",
-            artb_wood = "Chipped!",
-            artb_bug= "Bug!",
-            artb_molded= "Clay!",
-            artb_stained="Stained!"
+            artb_collectable_shine = 'Enable Collectable Shine',
+            artb_non_art_toggle = 'Toggle Non-Art Additions'
         },
         labels = {
             artb_ouroboros_seal = "Ouroboros Seal",
             artb_brick_seal = "Brick Seal",
             artb_button_seal = "Button Seal",
         },
-        poker_hand_descriptions={
-            ["artb_null"] = {'5 Rankless Cards'},
+        poker_hand_descriptions = {
+            ["artb_null"] = { '5 Rankless Cards' },
         },
-        poker_hands={
+        poker_hands = {
             ["artb_null"] = "Null",
         },
     },
@@ -44,7 +55,7 @@ return {
                 text = {
                     "When any playing card is {C:attention}destroyed{},",
                     "gains {C:chips}+#1#{} Chips, {C:mult}+#3#{} Mult, or {X:mult,C:white}X#5#{} Mult",
-                    "{C:inactive}(Currently: {C:chips}#2#{} {C:inactive}Chips/{C:mult}#4#{} {C:inactive}Mult/{X:mult,C:white}X#6#{} {C:inactive}Mult)"
+                    "{C:inactive}(Currently: {C:chips}+#2#{} {C:inactive}Chips/{C:mult}+#4#{} {C:inactive}Mult/{X:mult,C:white}X#6#{} {C:inactive}Mult)"
                 }
             },
 
@@ -59,37 +70,37 @@ return {
 
             j_artb_mitosis = {
                 name = 'Mitosis',
-                text = {
-                    {"{C:mult}+#1#{} Mult"},
-                    {"When {C:attention}blind{} is selected,",
+                text = { {
+                    "{C:mult}+#1#{} Mult",
+                },
+                {
+                    "When {C:attention}blind{} is selected,",
                     "creates a copy of this Joker",
-                    "{C:inactive}(Must have room){}"},
-                }
+                    "{C:inactive}(Must have room){}",
+                } }
             },
 
             j_artb_bat = {
                 name = 'Baseball Bat',
                 text = {
-                    "The first time each round",
-                    "a hand is played containing",
-                    "only {C:attention}one{} card, {C:red}destroy{} it",
+                    "If {C:attention}first hand{} of round",
+                    "has only {C:attention}1{} card,",
+                    "{C:red}destroy{} it",
                 }
             },
 
             j_artb_rubberhose = {
                 name = 'Rubber Hose',
-                text = {
-                    {
-                        "Played cards with",
-                        "{C:clubs}Club{} suit give",
-                        "{C:mult}+#2#{} Mult when scored",
-                    },
-                    {
-                        "Played cards with",
-                        "{C:spades}Spade{} suit give",
-                        "{C:chips}+#1#{} Chips when scored",
-                    }
-                }
+                text = { {
+                    "Played cards with",
+                    "{C:clubs}Club{} suit give",
+                    "{C:mult}+#2#{} Mult when scored",
+                },
+                {
+                    "Played cards with",
+                    "{C:spades}Spade{} suit give",
+                    "{C:chips}+#1#{} Chips when scored",
+                } }
             },
 
             j_artb_clawmachine = {
@@ -98,7 +109,7 @@ return {
                     "When {C:attention}Blind{} is selected,",
                     "{C:green}#1# in #2#{} chance",
                     "to create a",
-                    "{C:attention}Joker Collectable{}",
+                    "{C:collectable}Joker Collectable{}",
                 }
             },
 
@@ -132,16 +143,16 @@ return {
             j_artb_minimalism = {
                 name = 'Minimalism',
                 text = {
-                    "Retrigger all scored cards",
-                    "if played hand has {C:attention}3{}",
-			        "or less scored cards",
+                    "{C:attention}Retrigger{} all scored cards",
+                    "if played hand has",
+                    "{C:attention}#1# or less{} scored cards",
                 }
             },
 
             j_artb_wooden_joker = {
                 name = 'Wooden Joker',
                 text = {
-                    "Retrigger last card",
+                    "{C:attention}Retrigger{} last card",
                     "held in hand {C:attention}#1#{} times",
                 }
             },
@@ -163,7 +174,7 @@ return {
                     "This Joker gains {C:mult}+#1#{} Mult",
                     "if played hand is",
                     "{C:attention}Three of a Kind{}",
-                    "{C:inactive}(Currently: {C:mult}#2#{} {C:inactive}Mult)"
+                    "{C:inactive}(Currently: {C:mult}+#2#{} {C:inactive}Mult)"
                 }
             },
 
@@ -199,44 +210,31 @@ return {
 
             j_artb_origami = {
                 name = 'Origami',
-                text = { {
-                    "Create an {C:attention}Art{} card",
-                    "when {C:attention}Blind{} is selected",
+                text = {
+                    "Create an {C:art}Art{} card",
+                    "When {C:attention}Blind{} is selected",
                     "{C:inactive}(Must have room){}"
-                } }
+                }
             },
 
             j_artb_clownfish = {
                 name = 'Clownfish',
-                text = { 
-                    {"{X:mult,C:white}X#1#{} Mult"},
-                    {"Dies if no cards were",
-                    "{C:money}sold{} before end of round",
-                    "{C:inactive}(Currently: {C:red}hungry!{C:inactive}){}"}
-                }
-            },
-
-            j_artb_clownfish_fed = {
-                name = 'Clownfish',
-                text = { 
-                    {"{X:mult,C:white}X#1#{} Mult"},
-                    {"Dies if no cards were",
-                    "{C:money}sold{} before end of round",
-                    "{C:inactive}(Currently: fed){}"}
+                text = {
+                    {"{X:mult,C:white}X#2#{} Mult"},
+                    {"{C:red}Dies{} at end of round",
+                    "if no cards were",
+                    "{C:money}sold{} this round",
+                    "{C:inactive}(Currently: {V:1}#1#{C:inactive})"}
                 }
             },
 
             j_artb_energy_drink = {
                 name = 'Energy Drink',
-                text = { 
-                    {
-                        "Retriggers {C:attention}Joker{}",
-                        "to the right"
-                    },
-                    {
-                        "Consumed after",
-                        "{C:attention}#2#{} round(s)"
-                    }
+                text = {
+                    "Retriggers {C:attention}Joker{}",
+                    "to the right",
+                    "for the next",
+                    "{C:attention}#2#{} round(s)"
                 }
             },
 
@@ -249,7 +247,7 @@ return {
                     "{C:inactive}(Up to {C:attention}3{} {C:inactive}Seals stacked){}",
                 },
                 {
-                    "Adds a {C:attention}Brick Seal Collectable{}",
+                    "Adds a {C:collectable}Brick Seal Collectable{}",
                     "when this Joker is obtained",
                     "{C:inactive}(Must have room){}"
                 } }
@@ -257,136 +255,264 @@ return {
 
             j_artb_ascii = {
                 name = 'Ascii',
-                text = { {
+                text = {
                     "Each card in hand gives",
                     "{C:mult}+#1#{} Mult for its and every",
                     "unique rank to the left"
-                }}
+                }
             },
 
             j_artb_gold_plating = {
                 name = 'Gold Plating',
-                text = {{
+                text = { {
                     "Gains {C:money}$#1#{} of {C:attention}sell value{}",
                     "at end of round"
                 },
                 {
                     "Sell this Joker",
                     "to give its {C:attention}sell value{}",
-                    "to a Joker to the right"
-                }}
+                    "to a {C:attention}Joker{} to the right"
+                } }
             },
 
             j_artb_stained_glass = {
                 name = 'Stained Glass',
-                text = {{
+                text = {
                     "{C:attention}Glass Cards{} create an",
-                    "{C:attention}Art card{} when scored, and a",
+                    "{C:art}Art{} card when scored, and a",
                     "{C:attention}Creative Tag{} when shattered"
-                }}
+                }
             },
 
             j_artb_paint_chips = {
                 name = 'Paint Chips',
-                text = {{
+                text = {
                     "{X:chips,C:white}X#2#{} Chips",
                     "{X:mult,C:white}X#1#{} Mult",
-                }}
+                }
             },
 
             j_artb_heist = {
                 name = 'Heist',
-                text = {{
+                text = { {
                     "When {C:attention}Blind{} is selected,",
                     "steals the {C:attention}sell value{} of",
-                    "the Joker to the right"
+                    "the {C:attention}Joker{} to the right"
                 },
                 {
                     "Gives {C:mult}Mult{} equal to three",
                     "times this Joker's {C:attention}sell value{}",
                     "{C:inactive}(Currently: {C:mult}+#1#{} {C:inactive}Mult)"
-                }}
+                } }
             },
 
             j_artb_null_pointer = {
                 name = 'Null Pointer',
-                text = {{
+                text = {
                     "Fills all empty consumable",
                     "slots with random rankless",
-                    "{C:attention}Collectable enhancements{}",
+                    "{C:collectable}Collectable enhancements{}",
                     "when {C:attention}obtained{} or {C:attention}sold{}"
-                }}
+                }
             },
 
             j_artb_card_binder = {
                 name = 'Card Binder',
-                text = {{
+                text = {
                     "{C:attention}+#1#{} hand size when",
                     "not in a {C:attention}Blind{}"
-                }}
+                }
             },
 
             j_artb_paint_bucket = {
                 name = 'Paint Bucket',
-                text = {{
+                text = {
                     "For the next {C:attention}#1#{} hands",
                     "give one random {C:attention}Enhancement{}",
                     "to all scored cards with same",
                     "{C:attention}Rank{} as first scoring card"
-                }}
+                }
             },
 
             j_artb_sparkledog = {
                 name = 'Sparkledog',
-                text = {{
+                text = {
                     "{C:chips}+#1#{} Chips for each",
                     "unique {C:attention}enhancement{}, {C:attention}seal{}",
                     "and {C:attention}edition{} in {C:attention}full deck{}",
                     "{C:inactive}(Currently: {C:chips}+#2#{} {C:inactive}Chips)"
-                }}
+                }
             },
 
             j_artb_bug = {
-                name = 'Hey Check Out This Cool Bug',
-                text = {{
-                    "{C:attention}???{} when scored hand contains {C:attention}???{}",
-                }}
+                name = {'Hey Check Out', 'This Cool Bug'},
+                text = {
+                    "{C:attention}???{} when scored hand",
+                    "contains {C:attention}???{}",
+                }
             },
 
             j_artb_recursion = {
                 name = 'Recursion',
-                text = {{
-                    "Creates an {C:attention}Recursive Tag{}",
-                    "when {C:attention}Boss Blind{} is defeated"
-                }}
+                text = {
+                    "Creates a {C:attention}Recursive Tag{}",
+                    "when a {C:attention}Boss Blind{} is defeated"
+                }
             },
 
             j_artb_claymation = {
                 name = 'Claymation',
-                text = {{
+                text = {
                     "Draw a {C:attention}Clay Card{}",
                     "from your {C:attention}deck{}",
                     "at the begining of round"
-                }}
+                }
             },
 
             j_artb_stained_joker = {
                 name = 'Stained Joker',
-                text = {{
+                text = {
                     "If {C:attention}first discard{} of round",
                     "has only {C:attention}1{} card, enhance",
                     "it into a {C:attention}Stained Card{}",
-                }}
+                }
             },
 
             j_artb_scalper = {
                 name = 'Scalper',
                 text = {
-                    {"When entering shop,",
-                    "reduces money to {C:money}$10{}"},
-                    {"Creates a",
-                    "{C:attention}Joker Collectable{}",
-                    "for every {C:money}$#1#{} lost"}
+                    "When entering shop,",
+                    "money is set to {C:money}$0{}",
+                    "and creates a",
+                    "{C:collectable}Joker Collectable{}",
+                    "for every {C:money}$#1#{} lost"
+                }
+            },
+
+            j_artb_backrooms = {
+                name = 'Backrooms',
+                text = {
+                    "Jokers in the {C:attention}Shop{}",
+                    "are {C:attention}#1#X{} more likely",
+                    "to be {C:dark_edition}Negative{}",
+                    "{C:inactive}Don't get lost...{}"
+                }
+            },
+
+            j_artb_funguy = {
+                name = 'Funguy',
+                text = {
+                    "When a playing card is {C:red}destroyed{},",
+                    "{C:attention}#1#{} playing cards held in hand",
+                    "gain the destroyed card's",
+                    "{C:attention}bonus{} {C:chips}Chips{} and {C:mult}Mult"
+                }
+            },
+
+            j_artb_slime = {
+                name = 'Slime Joker',
+                text = {
+                    "If {C:attention}first hand{} of round",
+                    "has only {C:attention}1{} card, destroy",
+                    "it and create {C:attention}#1#{} copies",
+                    "with {C:attention}1{} lower rank"
+                }
+            },
+
+            j_artb_spear = {
+                name = 'Rho Spear',
+                text = { {
+                    "If sold during {C:attention}blind{}",
+                    "next hand has {X:mult,C:white}X3{} Mult",
+                },
+                {
+                    "At end of round after {C:money}selling{},",
+                    "this {C:attention}Rho Spear{} is recreated",
+                    "{C:inactive}(Must have room){}"
+                } }
+            },
+
+            j_artb_portal_orange = {
+                name = 'Portal (Orange)',
+                text = { {
+                    "Create {C:chips}Blue Portal{} when",
+                    "this Joker is obtained",
+                    "{C:inactive}(Must have room){}"
+                }, {
+                    "If theres no {C:chips}Blue Portal{}",
+                    "this Joker is destroyed"
+                } }
+            },
+
+            j_artb_portal_blue = {
+                name = 'Portal (Blue)',
+                text = { {
+                    "{X:mult,C:white}X#2#{} Mult for each Joker between",
+                    "{C:attention}Orange Portal{} and {C:chips}Blue Portal{}",
+                    "{C:inactive}(Currently: {}{X:mult,C:white}X#1#{}{C:inactive} Mult){}"
+                }, {
+                    "If theres no {C:attention}Orange Portal{}",
+                    "this Joker is destroyed"
+                } }
+            },
+
+            j_artb_sculpted = {
+                name = 'Sculpted Joker',
+                text = { {
+                    '{C:attention}Rankless Cards{} held in hand',
+                    'at end of round',
+                    'permanently gain {C:chips}+#1#{} Chips',
+                }, {
+                    '{C:attention}Rankless Cards{} held in hand',
+                    'at end of round',
+                    'are chiseled {C:attention}once{} if able'
+                } }
+            },
+
+            j_artb_rustic_house = {
+                name = 'Rustic House',
+                text = {
+                    '{C:attention}Full House{} can be created',
+                    'with {C:attention}rankless{} cards',
+                    '{C:inactive,s:0.8}(ex. Q Q Q Stone Marble)'
+                }
+            },
+
+            j_artb_layered = {
+                name = 'Layered Joker',
+                text = {
+                    'After scoring {C:attention}#1#{}',
+                    'unique ranks, create',
+                    'a {C:attention}#2#{}',
+                    '{C:inactive,s:0.8}(Ranks reset after trigger)'
+                }
+            },
+
+            j_artb_ten = {
+                name = 'Joker 10',
+                text = {
+                    'The {C:attention}first time{} each non-face',
+                    'rank is scored in an Ante',
+                    'it gives {C:mult}+#1#{} Mult',
+                }
+            },
+
+            j_artb_thirteen = {
+                name = 'Lucky 13',
+                text = {
+                    '{X:green,C:white}+X#2#{} all listed probabilities',
+                    'for every {C:attention}failed{} probability',
+                    '{C:attention}Resets{} on successful probability',
+                    '{C:inactive}(Currently: {X:green,C:white}X#1#{C:inactive})'
+                }
+            },
+
+            j_artb_manga = {
+                name = 'Manga Joker',
+                text = {
+                    '{C:attention}Rescore{} all played cards',
+                    'in {C:attention}reverse{} order if all',
+                    'played cards are {C:spades}Da{C:clubs}rk{} suits'
                 }
             },
         },
@@ -459,7 +585,7 @@ return {
                 name = "Creative Tag",
                 text = {
                     "Gives a free",
-                    "Mega Arts & Crafts Pack"
+                    "{C:attention}Mega Arts & Crafts Pack"
                 }
             },
             tag_artb_recursive = {
@@ -476,7 +602,7 @@ return {
             c_artb_art_paper = {
                 name = 'Paper',
                 text = {
-                    "Enchances {C:attention}#1#{}",
+                    "Enhances {C:attention}#1#{}",
                     "selected cards to",
                     "{C:attention}Pinata Cards{}",
                 }
@@ -484,7 +610,7 @@ return {
             c_artb_art_art_block = {
                 name = 'Art Block',
                 text = {
-                    "Enchances {C:attention}#1#{}",
+                    "Enhances {C:attention}#1#{}",
                     "selected card to",
                     "{C:attention}Stained Card{}",
                 }
@@ -517,6 +643,7 @@ return {
                     '{C:inactive}(If they do not have one already){}'
                 }
             },
+
             c_artb_art_auction = {
                 name = 'Auction',
                 text = {
@@ -598,7 +725,7 @@ return {
             c_artb_art_sculpting = {
                 name = 'Sculpting',
                 text = {
-                    "Enchances {C:attention}#1#{}",
+                    "Enhances {C:attention}#1#{}",
                     "selected playing card to",
                     "{C:attention}Marble Card{}",
                 }
@@ -609,7 +736,7 @@ return {
                 text = {
                     "Fills all empty consumable",
                     "slots with random",
-                    "{C:attention}Modifier Collectables{}",
+                    "{C:collectable}Modifier Collectables{}",
                 }
             },
 
@@ -628,16 +755,16 @@ return {
             c_artb_art_pottery = {
                 name = 'Pottery',
                 text = {
-                    "Enchances {C:attention}#1#{}",
+                    "Enhances {C:attention}#1#{}",
                     "selected cards to",
                     "{C:attention}Clay Cards{}",
                 }
             },
         },
-        Planet={
-            c_artb_vesta={
-                name="Vesta",
-                text={
+        Planet = {
+            c_artb_vesta = {
+                name = "Vesta",
+                text = {
                     "{S:0.8}({S:0.8,V:1}lvl.#1#{S:0.8}){} Level up",
                     "{C:attention}Null",
                     "{C:mult}+2{} Mult and",
@@ -656,34 +783,34 @@ return {
             },
         },
         Enhanced = {
-           m_artb_pinata = {
-           name = 'Pinata Card',
-           text = {
-            '{C:green}#2# in #3#{} chance to',
-            '{C:red}explode{} when played',
-            "{s:0.2} {}",
-            'When {C:attention}destroyed{},',
-            'gain {C:money}$#1#{} and a',
-            'random {C:attention}tag{}'
-            }
-          },
-         m_artb_stained = {
-        name = 'Stained Card',
-        text = {
-          "Does not score",
-          "{s:0.2} {}",
-          "When {C:attention}discarded{}, {C:green}#1# in #2#{} chance",
-          "to create a {C:attention}Modifier Collectable{}",
-          }
-        },
-        m_artb_wood = {
-           name = 'Wood Card',
-           text = {
-            "While held in hand,",
-            "{C:chips}+#1#{} permanent Chips",
-            "to scoring cards"
-            }
-        },
+            m_artb_pinata = {
+                name = 'Pinata Card',
+                text = {
+                    '{C:green}#2# in #3#{} chance to',
+                    '{C:red}explode{} when played',
+                    "{s:0.2} {}",
+                    'When {C:attention}destroyed{},',
+                    'gain {C:money}$#1#{} and a',
+                    'random {C:attention}tag{}'
+                }
+            },
+            m_artb_stained = {
+                name = 'Stained Card',
+                text = {
+                    "Does not score",
+                    "{s:0.2} {}",
+                    "When {C:attention}discarded{}, {C:green}#1# in #2#{} chance",
+                    "to create a {C:attention}Modifier Collectable{}",
+                }
+            },
+            m_artb_wood = {
+                name = 'Wood Card',
+                text = {
+                    "While held in hand,",
+                    "{C:chips}+#1#{} permanent Chips",
+                    "to scoring cards"
+                }
+            },
 
             m_artb_marble = {
                 name = 'Marble Card',
@@ -693,6 +820,15 @@ return {
                     "Becomes {C:attention}Sculpted{} after",
                     "being played {C:attention}4{} times",
                     "{C:inactive}(Currently #2#/4){}",
+                }
+            },
+
+            m_artb_marble_finished = {
+                name = 'Marble Card',
+                text = {
+                    "No rank or suit,",
+                    "Gives {X:chips,C:white}X2{} Chips and is",
+                    "considered a {C:attention}face{} card",
                 }
             },
 
@@ -724,9 +860,9 @@ return {
             v_artb_booster_ritual = {
                 name = 'Booster Ritual',
                 text = {
-                    "Whenever you reroll,",
-                    "a random {C:attention}Booster Pack{}",
-                    "is added in the shop"
+                    "On {C:green}reroll{}, a random",
+                    "{C:attention}Booster Pack{} is added",
+                    "to the Shop"
                 },
             },
             v_artb_pen_holder = {
@@ -818,6 +954,7 @@ return {
                 }
             },
 
+
             artb_ouroboros_seal = {
                 name = 'Ouroboros Seal',
                 text = {
@@ -848,7 +985,7 @@ return {
                 name = "Arts and Crafts Pack",
                 text = {
                     "Choose {C:attention}#1#{} of up to {C:attention}#2#",
-                    "{C:be5e6e)}Art{} cards to use",
+                    "{C:art}Art{} cards to use",
                 },
             },
 
@@ -856,7 +993,7 @@ return {
                 name = "Arts and Crafts Pack",
                 text = {
                     "Choose {C:attention}#1#{} of up to {C:attention}#2#",
-                    "{C:be5e6e)}Art{} cards to use",
+                    "{C:art}Art{} cards to use",
                 },
             },
 
@@ -864,7 +1001,7 @@ return {
                 name = "Jumbo Arts and Crafts Pack",
                 text = {
                     "Choose {C:attention}#1#{} of up to {C:attention}#2#",
-                    "{C:be5e6e)}Art{} cards to use",
+                    "{C:art}Art{} cards to use",
                 },
             },
 
@@ -872,7 +1009,7 @@ return {
                 name = "Mega Arts and Crafts Pack",
                 text = {
                     "Choose {C:attention}#1#{} of up to {C:attention}#2#",
-                    "{C:be5e6e)}Art{} cards to use",
+                    "{C:art}Art{} cards to use",
                 },
             },
         },

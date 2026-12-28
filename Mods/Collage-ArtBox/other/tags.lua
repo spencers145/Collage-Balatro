@@ -2,7 +2,7 @@ SMODS.Tag {
     key = "recursive",
     atlas = 'tags_atlas',
     pos = { x = 1, y = 0 },
-    discovered = true,
+    discovered = false,
     loc_vars = function(self, info_queue, tag)
         return { vars = { (G.GAME.artb_recursives_used or 1) } }
     end,

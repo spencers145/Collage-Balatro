@@ -19,21 +19,17 @@ SMODS.Joker {
 
     loc_vars = function(self, info_queue, card)
       info_queue[#info_queue + 1] = G.P_CENTERS[self.config.mod_conv]
-      local n,d = SMODS.get_probability_vars(card, card.ability.extra.n, card.ability.extra.d, 'clawmachine')
+        local n, d = SMODS.get_probability_vars(card, card.ability.extra.n,  card.ability.extra.d, 'clawmachine')
         return {
-      vars = {
-        n,
-        d,
-        card.ability.extra.secret_odds,
-      }
-    }
+            vars = {n, d}
+        }
     end,
 
     calculate = function(self, card, context)
         if context.setting_blind then
-            if SMODS.pseudorandom_probability(card, pseudorandom("clawmachine"), card.ability.extra.n, card.ability.extra.d, 'clawmachine') then 
+            if SMODS.pseudorandom_probability(card, 'clawmachine', card.ability.extra.n, card.ability.extra.d, 'clawmachine') then 
 
-                if pseudorandom("clawmachine") < 0.04 then
+                if pseudorandom("clawmachine") < 0.05 then
                     SMODS.calculate_effect({message = localize('artb_wow'), colour = G.C.attention}, card)
 
                     local new_card = create_card("collectable", G.consumables, nil, nil, nil, nil, 'c_artb_limited_edition_collectable')
