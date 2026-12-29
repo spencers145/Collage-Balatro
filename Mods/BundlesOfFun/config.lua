@@ -7,7 +7,7 @@ return {
         fables = true,
         flats = true,
         minnows = true,
-        coupons = true,
+        coupons = false,
         enemies = true
     },
     custom_sounds = true,

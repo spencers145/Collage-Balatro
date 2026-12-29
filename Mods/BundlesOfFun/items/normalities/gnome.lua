@@ -4,7 +4,7 @@ BundlesOfFun.Joker {
     bundle = "normalities",
     pos = { x = 6, y = 5 },
     attributes = { "passive", "economy" },
-    cost = 6,
+    cost = 3,
     rarity = 1,
     blueprint_compat = false,
     atlas = "joker",

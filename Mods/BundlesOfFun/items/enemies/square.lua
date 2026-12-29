@@ -7,7 +7,8 @@ BundlesOfFun.Blind {
     pos = { y = 22 },
     attributes = { "hand_type" },
     atlas = "blind",
-    boss = { min = 0 },
+    dollars = 6,
+    boss = { min = 2 },
     boss_colour = HEX("b89898"),
     calculate = function(self, blind, context)
         -- context.scoring_hand only has the cards that actually form the scored hand

@@ -1666,7 +1666,7 @@ return {
                 name = "The Golden",
                 text = {
                     "Cards held in hand at",
-                    "end of round give -$3"
+                    "end of round give -$2"
                 }
             },
             bl_bof_square = {

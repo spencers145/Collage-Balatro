@@ -15,7 +15,7 @@ BundlesOfFun.Blind {
 
         if context.individual and context.cardarea == G.hand and context.end_of_round then
             return {
-                dollars = -3
+                dollars = -2
             }
         end
     end

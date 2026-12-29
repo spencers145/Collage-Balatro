@@ -8,6 +8,16 @@ BundlesOfFun.Joker {
     rarity = 2,
     blueprint_compat = true,
     atlas = "joker",
+    in_pool = function(self)
+        local has_fish = false
+        for _, card in ipairs(G.consumeables.cards) do
+            if card.ability and card.ability.set == "Fish" then
+                has_fish = true
+                break
+            end
+        end
+        return has_fish
+    end,
     calculate = function(self, card, context)
         if context.retrigger_joker_check and BOF.nc(context.other_context, "joker_main") and BOF.nc(context.other_card, "ability") and context.other_card.ability.set == "Fish" then
             -- on the seventh day of christmas, my true love gave to me

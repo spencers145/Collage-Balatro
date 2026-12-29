@@ -9,6 +9,9 @@ BundlesOfFun.config.custom_sounds = BundlesOfFun.config.custom_sounds or {}
 
 BundlesOfFun.mod_config = SMODS.current_mod.config
 
+BundlesOfFun.config.bundles['jesters'] = false
+BundlesOfFun.config.bundles['coupons'] = false
+
 -- nil check function
 function BOF.nc(value, ...)
     for i = 1, select("#", ...) do
@@ -258,29 +261,29 @@ local files = {
     enemies = {
         list = {
             "dominant",
-            "risk",
+            --"risk",
             "irradiated",
             "change",
             "tiny",
-            "damping",
+            --"damping",
             "viscous",
             "angle",
             "array",
             "curve",
-            "decay",
+            --"decay",
             "average",
-            "frequent",
+            --"frequent",
             "random",
-            "useless",
-            "irrational",
+            --"useless",
+            --"irrational",
             "dense",
-            "stress",
+            --"stress",
             "terminal",
             "circuit",
-            "particle",
+            --"particle",
             "golden",
             "square",
-            "wave",
+            --"wave",
             "resistance"
         }, directory = "items/enemies/"
     }
