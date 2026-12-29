@@ -35,6 +35,9 @@ SMODS.Enhancement({
       }
     }
   end,
+  in_pool = function (self, args)
+    return false
+  end,
 
   calculate = function(self, card, context)
     if context.hand_drawn then
