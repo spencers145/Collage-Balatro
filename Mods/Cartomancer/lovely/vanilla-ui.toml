@@ -3,6 +3,72 @@ version = "1.0.0"
 dump_lua = true
 priority = 69
 
+# Change color for hands played this round in Run Info
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = '''{n=G.UIT.C, config={align = "cm", padding = 0.05, colour = G.C.L_BLACK,r = 0.1, minw = 0.9}, nodes={'''
+position = "at"
+payload = '''
+{n=G.UIT.C, config={align = "cm", padding = 0.05, colour =
+    Cartomancer.SETTINGS.highlight_played_hands and (G.GAME.facing_blind and G.GAME.hands[handname].played_this_round >= 1) and G.C.SECONDARY_SET.Spectral or 
+    G.C.L_BLACK,r = 0.1, minw = 0.9}, nodes={'''
+match_indent = true
+
+# Add score hover popup
+[[patches]]
+[patches.pattern]
+target = "functions/UI_definitions.lua"
+pattern = '''contents.dollars_chips = {n=G.UIT.R, config={align = "cm",r=0.1, padding = 0,colour = G.C.DYN_UI.BOSS_MAIN, emboss = 0.05, id = 'row_dollars_chips'}, nodes={'''
+position = "at"
+payload = '''
+contents.dollars_chips = {n=G.UIT.R, config={align = "cm",r=0.1, padding = 0,colour = G.C.DYN_UI.BOSS_MAIN, emboss = 0.05, id = 'row_dollars_chips', 
+cart_hover_func = Cartomancer.score_hover, }, nodes={'''
+match_indent = true
+
+# Make sure hover_func works START
+[[patches]]
+[patches.pattern]
+target = "engine/ui.lua"
+pattern = '''if self.config.on_demand_tooltip or self.config.tooltip or self.config.detailed_tooltip then'''
+position = "before"
+payload = '''
+if self.config.cart_hover_func then self.states.collide.can = true end'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "engine/ui.lua"
+pattern = '''function UIElement:hover()'''
+position = "after"
+payload = '''
+if self.config and self.config.cart_hover_func then
+  self.config.h_popup = self.config.cart_hover_func()
+  self.config.h_popup_config = {
+      align = self.config.hover_align or 'cr',
+      offset = Cartomancer.tablecopy(self.config.hover_offset or {x=0.2,y=0}),
+      parent = self,
+  }
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "engine/ui.lua"
+pattern = '''Node.hover(self)'''
+position = "after"
+payload = '''
+if self.config and self.config.cart_hover_func and self.config.hover_ease_to then
+    self.children.h_popup:set_alignment {
+        offset = {x = self.config.hover_ease_to.x, y = self.config.hover_ease_to.y},
+        major = self
+    }
+end
+'''
+match_indent = true
+# Make sure hover_func works END
+
 
 # Localization
 [[patches]]
@@ -10,7 +76,7 @@ priority = 69
 target = "game.lua"
 pattern = "boot_timer('prep stage', 'splash prep',1)"
 position = "before"
-payload = "Cartomancer.load_mod_file('internal/localization.lua', 'cartomancer.localization')"
+payload = "Cartomancer.load_after_smods()"
 match_indent = true
 
 # Add tab button to settings menu

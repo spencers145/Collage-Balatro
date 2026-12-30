@@ -25,7 +25,13 @@ This mod is mainly aimed to improve your endless/heavily modded runs experience,
 
 ![stackable-cards-difference](git-assets/stackable-cards.jpg)
 
-### 4. Custom scoring flames intensity and SFX volume.
+### 4. Peek shop while in a Booster pack
+
+- Quick preview on hover
+- Click button to open menu and view details
+- Peek shop menu has mods compatibility; I might add compatibilities with some popular mods later 
+
+![peek-shop](git-assets/peek-shop.jpg)
 
 
 ### 5. Extended Blinds info in Run Info
@@ -43,6 +49,8 @@ This mod is mainly aimed to improve your endless/heavily modded runs experience,
 
 ![zoom-jokers-difference](git-assets/zoom-jokers.jpg)
 
+### 7. Custom scoring flames intensity and SFX volume.
+
 ...and more!
 
 Settings for this mod can be found under `Mods` tab, if you use Steamodded 1.0.0 - find `Cartomancer`, and open `Config` tab.
@@ -51,7 +59,15 @@ If you play vanilla, go to `Settings` and open ![cartomancer](assets/1x/modicon.
 
 ## Credits
 
+[HuyTheKiller](https://github.com/HuyTheKiller/) for Vietnamese localization.
+
+[kmirass](https://github.com/kmirass/) for Spanish localization.
+
+[HONE13](https://github.com/HONE13/) and [liafonx](https://github.com/liafonx/) for Chineese localization.
+
+[koukichi-kkc](https://github.com/koukichi-kkc/) for Japanese localization.
+
 [Jen Walter](https://github.com/jenwalter666/) for the code for UI box on stacked cards.
 
-[Mysthaps](https://github.com/Mysthaps/) for most of the initial mod config code.
+[Mysthaps](https://github.com/Mysthaps/) for the initial settings tab code.
 

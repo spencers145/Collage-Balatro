@@ -7,7 +7,9 @@
 	"prefix": "handy",
 	"main_file": "steamodded.lua",
 	"priority": 0,
-	"version": "1.5.1i",
-	"dependencies": [],
-	"allow_redistribution": true
+	"version": "2.0.9",
+	"dependencies": ["Lovely (>=0.9)"],
+	"allow_redistribution": true,
+	"icon_path": "icon.png",
+	"icon_width": 32
 }
