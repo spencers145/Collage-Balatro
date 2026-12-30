@@ -4,7 +4,7 @@ local gameshow = {
     key = "gameshow",
     config = {
       extra = {
-          odds = 4,
+          odds = 3,
           money = 3,
       }
     },
