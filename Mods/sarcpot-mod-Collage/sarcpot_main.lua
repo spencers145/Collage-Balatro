@@ -187,7 +187,7 @@ function Game:init_game_object()
     local ret = igo(self)
     ret.brittle_hollow_count = 0
     ret.undertale_count = 0
-    ret.undertale_limit = 2
+    ret.undertale_limit = 3
 
     return ret
 end
